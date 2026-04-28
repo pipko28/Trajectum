@@ -1,0 +1,3201 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Mathematica 13.0' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       158,          7]
+NotebookDataLength[    121286,       3193]
+NotebookOptionsPosition[    118459,       3153]
+NotebookOutlinePosition[    118895,       3170]
+CellTagsIndexPosition[    118852,       3167]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+Cell[BoxData[
+ RowBox[{
+  RowBox[{
+   RowBox[{"allobservables", "=", 
+    RowBox[{"Select", "[", 
+     RowBox[{
+      RowBox[{"Import", "[", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"NotebookDirectory", "[", "]"}], "<>", "\"\<PbPb.h5\>\""}], 
+        ",", "\"\<Groups\>\""}], "]"}], ",", 
+      RowBox[{
+       RowBox[{"(", 
+        RowBox[{
+         RowBox[{
+          RowBox[{"StringCount", "[", 
+           RowBox[{"#", ",", "\"\</\>\""}], "]"}], "==", "1"}], "&&", 
+         RowBox[{"#", "!=", "\"\</\>\""}], "&&", 
+         RowBox[{"#", "!=", "\"\</pythonfunctions\>\""}], "&&", 
+         RowBox[{"#", "!=", "\"\</wolframfunctions\>\""}]}], ")"}], "&"}]}], 
+     "]"}]}], ";"}], 
+  RowBox[{"(*", 
+   RowBox[{
+    RowBox[{"Large", " ", "output"}], ",", 
+    RowBox[{"suppressed", " ", "here"}]}], "*)"}]}]], "Input",
+ CellChangeTimes->{{3.930888283699263*^9, 3.9308883131361103`*^9}, 
+   3.950956376184966*^9},ExpressionUUID->"c7e96f65-082c-4f06-bfd7-\
+603ad2754e2f"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"bestlist", "=", 
+   RowBox[{"Join", "[", 
+    RowBox[{
+     RowBox[{"Table", "[", 
+      RowBox[{"i", ",", 
+       RowBox[{"{", 
+        RowBox[{"i", ",", "0", ",", "55", ",", "5"}], "}"}]}], "]"}], ",", 
+     RowBox[{"Table", "[", 
+      RowBox[{"i", ",", 
+       RowBox[{"{", 
+        RowBox[{"i", ",", "60", ",", "100", ",", "10"}], "}"}]}], "]"}]}], 
+    "]"}]}], ";"}]], "Input",
+ CellChangeTimes->{{3.930888436582555*^9, 3.930888489938712*^9}, {
+  3.930897385149518*^9, 3.930897385308453*^9}},
+ CellLabel->"In[2]:=",ExpressionUUID->"234d1ed0-4142-49b8-ad98-a8c3e77ee91f"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"LoadDataIntegratedObservable", "[", "obs_", "]"}], ":=", 
+  RowBox[{"Module", "[", 
+   RowBox[{
+    RowBox[{"{", 
+     RowBox[{
+     "labels", ",", "value", ",", "lowererror", ",", "uppererror", ",", 
+      "formatteddata"}], "}"}], ",", "\[IndentingNewLine]", 
+    RowBox[{
+     RowBox[{"labels", "=", 
+      RowBox[{"Import", "[", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"NotebookDirectory", "[", "]"}], "<>", "\"\<PbPb.h5\>\""}], 
+        ",", 
+        RowBox[{"obs", "<>", "\"\</labelsWolfram\>\""}]}], "]"}]}], ";", 
+     "\[IndentingNewLine]", 
+     RowBox[{"value", "=", 
+      RowBox[{
+       RowBox[{"Import", "[", 
+        RowBox[{
+         RowBox[{
+          RowBox[{"NotebookDirectory", "[", "]"}], "<>", "\"\<PbPb.h5\>\""}], 
+         ",", 
+         RowBox[{"obs", "<>", "\"\</values\>\""}]}], "]"}], "[", 
+       RowBox[{"[", "1", "]"}], "]"}]}], ";", "\[IndentingNewLine]", 
+     RowBox[{"lowererror", "=", 
+      RowBox[{
+       RowBox[{"Import", "[", 
+        RowBox[{
+         RowBox[{
+          RowBox[{"NotebookDirectory", "[", "]"}], "<>", "\"\<PbPb.h5\>\""}], 
+         ",", 
+         RowBox[{"obs", "<>", "\"\</lowererrors\>\""}]}], "]"}], "[", 
+       RowBox[{"[", "1", "]"}], "]"}]}], ";", "\[IndentingNewLine]", 
+     RowBox[{"uppererror", "=", 
+      RowBox[{
+       RowBox[{"Import", "[", 
+        RowBox[{
+         RowBox[{
+          RowBox[{"NotebookDirectory", "[", "]"}], "<>", "\"\<PbPb.h5\>\""}], 
+         ",", 
+         RowBox[{"obs", "<>", "\"\</uppererrors\>\""}]}], "]"}], "[", 
+       RowBox[{"[", "1", "]"}], "]"}]}], ";", "\[IndentingNewLine]", 
+     RowBox[{"formatteddata", "=", 
+      RowBox[{"Around", "[", 
+       RowBox[{"value", ",", 
+        RowBox[{"{", 
+         RowBox[{"lowererror", ",", "uppererror"}], "}"}]}], "]"}]}], ";", 
+     "\[IndentingNewLine]", 
+     RowBox[{"{", 
+      RowBox[{"labels", ",", "formatteddata"}], "}"}]}]}], 
+   "\[IndentingNewLine]", "]"}]}]], "Input",
+ CellChangeTimes->{{3.9466992565865383`*^9, 3.9466992783921623`*^9}, {
+  3.946699337122511*^9, 3.946699439656392*^9}, {3.946699500572146*^9, 
+  3.9466995913772783`*^9}},
+ CellLabel->"In[59]:=",ExpressionUUID->"0af6b6fd-51e3-442a-8530-90cb8039b5a8"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"LoadDataSingleObservable", "[", 
+   RowBox[{"obs_", ",", "centinput_", ",", "eseinput_"}], "]"}], ":=", 
+  RowBox[{"Module", "[", 
+   RowBox[{
+    RowBox[{"{", 
+     RowBox[{
+     "centvalues", ",", "esevalue", ",", "centesesettings", ",", "labels", 
+      ",", "centrality", ",", "dcentrality", ",", "ESE", ",", "dESE", ",", 
+      "values", ",", "lowererrors", ",", "uppererrors", ",", 
+      "centselectionlist", ",", "ESEselection", ",", "selectedcentrality", 
+      ",", "selectedvalues", ",", "selectedlowererrors", ",", 
+      "selecteduppererrors", ",", "formatteddata"}], "}"}], ",", 
+    "\[IndentingNewLine]", 
+    RowBox[{
+     RowBox[{"centvalues", "=", 
+      RowBox[{"Transpose", "[", 
+       RowBox[{"Round", "[", 
+        RowBox[{
+         RowBox[{"{", 
+          RowBox[{
+           FractionBox[
+            RowBox[{
+             RowBox[{"centinput", "[", 
+              RowBox[{"[", 
+               RowBox[{"2", ";;"}], "]"}], "]"}], "+", 
+             RowBox[{"centinput", "[", 
+              RowBox[{"[", 
+               RowBox[{";;", 
+                RowBox[{"-", "2"}]}], "]"}], "]"}]}], "2"], ",", 
+           FractionBox[
+            RowBox[{
+             RowBox[{"centinput", "[", 
+              RowBox[{"[", 
+               RowBox[{"2", ";;"}], "]"}], "]"}], "-", 
+             RowBox[{"centinput", "[", 
+              RowBox[{"[", 
+               RowBox[{";;", 
+                RowBox[{"-", "2"}]}], "]"}], "]"}]}], "2"]}], "}"}], ",", 
+         "0.0001"}], "]"}], "]"}]}], ";", "\[IndentingNewLine]", 
+     RowBox[{"esevalue", "=", 
+      RowBox[{"Round", "[", 
+       RowBox[{
+        RowBox[{"{", 
+         RowBox[{
+          FractionBox[
+           RowBox[{
+            RowBox[{"eseinput", "[", 
+             RowBox[{"[", "2", "]"}], "]"}], "+", 
+            RowBox[{"eseinput", "[", 
+             RowBox[{"[", "1", "]"}], "]"}]}], "2"], ",", 
+          FractionBox[
+           RowBox[{
+            RowBox[{"eseinput", "[", 
+             RowBox[{"[", "2", "]"}], "]"}], "-", 
+            RowBox[{"eseinput", "[", 
+             RowBox[{"[", "1", "]"}], "]"}]}], "2"]}], "}"}], ",", "0.0001"}],
+        "]"}]}], ";", "\[IndentingNewLine]", 
+     RowBox[{"centesesettings", "=", 
+      RowBox[{"Join", "[", 
+       RowBox[{
+        RowBox[{"StringSplit", "[", 
+         RowBox[{
+          RowBox[{
+           RowBox[{"StringSplit", "[", 
+            RowBox[{"obs", ",", "\"\</\>\""}], "]"}], "[", 
+           RowBox[{"[", "3", "]"}], "]"}], ",", "\"\<binned\>\""}], "]"}], 
+        ",", 
+        RowBox[{"{", "\"\<ESE\>\"", "}"}]}], "]"}]}], ";", 
+     "\[IndentingNewLine]", 
+     RowBox[{"labels", "=", 
+      RowBox[{"Import", "[", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"NotebookDirectory", "[", "]"}], "<>", "\"\<PbPb.h5\>\""}], 
+        ",", 
+        RowBox[{"obs", "<>", "\"\</labelsWolfram\>\""}]}], "]"}]}], ";", 
+     "\[IndentingNewLine]", 
+     RowBox[{"centrality", "=", 
+      RowBox[{"Round", "[", 
+       RowBox[{
+        RowBox[{"Import", "[", 
+         RowBox[{
+          RowBox[{
+           RowBox[{"NotebookDirectory", "[", "]"}], "<>", "\"\<PbPb.h5\>\""}],
+           ",", 
+          RowBox[{"\"\</\>\"", "<>", 
+           RowBox[{"centesesettings", "[", 
+            RowBox[{"[", "1", "]"}], "]"}]}]}], "]"}], ",", "0.0001"}], 
+       "]"}]}], ";", "\[IndentingNewLine]", 
+     RowBox[{"dcentrality", "=", 
+      RowBox[{"Round", "[", 
+       RowBox[{
+        RowBox[{"Import", "[", 
+         RowBox[{
+          RowBox[{
+           RowBox[{"NotebookDirectory", "[", "]"}], "<>", "\"\<PbPb.h5\>\""}],
+           ",", 
+          RowBox[{"\"\</d\>\"", "<>", 
+           RowBox[{"centesesettings", "[", 
+            RowBox[{"[", "1", "]"}], "]"}]}]}], "]"}], ",", "0.0001"}], 
+       "]"}]}], ";", "\[IndentingNewLine]", 
+     RowBox[{"ESE", "=", 
+      RowBox[{"Round", "[", 
+       RowBox[{
+        RowBox[{"Import", "[", 
+         RowBox[{
+          RowBox[{
+           RowBox[{"NotebookDirectory", "[", "]"}], "<>", "\"\<PbPb.h5\>\""}],
+           ",", 
+          RowBox[{"\"\</\>\"", "<>", 
+           RowBox[{"centesesettings", "[", 
+            RowBox[{"[", "2", "]"}], "]"}]}]}], "]"}], ",", "0.0001"}], 
+       "]"}]}], ";", "\[IndentingNewLine]", 
+     RowBox[{"dESE", "=", 
+      RowBox[{"Round", "[", 
+       RowBox[{
+        RowBox[{"Import", "[", 
+         RowBox[{
+          RowBox[{
+           RowBox[{"NotebookDirectory", "[", "]"}], "<>", "\"\<PbPb.h5\>\""}],
+           ",", 
+          RowBox[{"\"\</d\>\"", "<>", 
+           RowBox[{"centesesettings", "[", 
+            RowBox[{"[", "2", "]"}], "]"}]}]}], "]"}], ",", "0.0001"}], 
+       "]"}]}], ";", "\[IndentingNewLine]", 
+     RowBox[{"values", "=", 
+      RowBox[{"Import", "[", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"NotebookDirectory", "[", "]"}], "<>", "\"\<PbPb.h5\>\""}], 
+        ",", 
+        RowBox[{"obs", "<>", "\"\</values\>\""}]}], "]"}]}], ";", 
+     "\[IndentingNewLine]", 
+     RowBox[{"lowererrors", "=", 
+      RowBox[{"Import", "[", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"NotebookDirectory", "[", "]"}], "<>", "\"\<PbPb.h5\>\""}], 
+        ",", 
+        RowBox[{"obs", "<>", "\"\</lowererrors\>\""}]}], "]"}]}], ";", 
+     "\[IndentingNewLine]", 
+     RowBox[{"uppererrors", "=", 
+      RowBox[{"Import", "[", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"NotebookDirectory", "[", "]"}], "<>", "\"\<PbPb.h5\>\""}], 
+        ",", 
+        RowBox[{"obs", "<>", "\"\</uppererrors\>\""}]}], "]"}]}], ";", 
+     "\[IndentingNewLine]", 
+     RowBox[{"centselectionlist", "=", 
+      RowBox[{
+       RowBox[{
+        RowBox[{
+         RowBox[{"Position", "[", 
+          RowBox[{
+           RowBox[{"Transpose", "[", 
+            RowBox[{"{", 
+             RowBox[{"centrality", ",", "dcentrality"}], "}"}], "]"}], ",", 
+           "#"}], "]"}], "&"}], "/@", "centvalues"}], "//", "Flatten"}]}], 
+     ";", "\[IndentingNewLine]", 
+     RowBox[{"ESEselection", "=", 
+      RowBox[{
+       RowBox[{"(", 
+        RowBox[{
+         RowBox[{"Position", "[", 
+          RowBox[{
+           RowBox[{"Transpose", "[", 
+            RowBox[{"{", 
+             RowBox[{"ESE", ",", "dESE"}], "}"}], "]"}], ",", "esevalue"}], 
+          "]"}], "//", "Flatten"}], ")"}], "[", 
+       RowBox[{"[", "1", "]"}], "]"}]}], ";", "\[IndentingNewLine]", 
+     RowBox[{"selectedcentrality", "=", 
+      RowBox[{"centrality", "[", 
+       RowBox[{"[", "centselectionlist", "]"}], "]"}]}], ";", 
+     "\[IndentingNewLine]", 
+     RowBox[{"selectedvalues", "=", 
+      RowBox[{"values", "[", 
+       RowBox[{"[", 
+        RowBox[{"centselectionlist", ",", "ESEselection"}], "]"}], "]"}]}], 
+     ";", "\[IndentingNewLine]", 
+     RowBox[{"selectedlowererrors", "=", 
+      RowBox[{"lowererrors", "[", 
+       RowBox[{"[", 
+        RowBox[{"centselectionlist", ",", "ESEselection"}], "]"}], "]"}]}], 
+     ";", "\[IndentingNewLine]", 
+     RowBox[{"selecteduppererrors", "=", 
+      RowBox[{"uppererrors", "[", 
+       RowBox[{"[", 
+        RowBox[{"centselectionlist", ",", "ESEselection"}], "]"}], "]"}]}], 
+     ";", "\[IndentingNewLine]", 
+     RowBox[{"formatteddata", "=", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"{", 
+         RowBox[{
+          RowBox[{"#", "[", 
+           RowBox[{"[", "1", "]"}], "]"}], ",", 
+          RowBox[{"If", "[", 
+           RowBox[{
+            RowBox[{
+             RowBox[{
+              RowBox[{"#", "[", 
+               RowBox[{"[", "3", "]"}], "]"}], "<", "0"}], "||", 
+             RowBox[{
+              RowBox[{"#", "[", 
+               RowBox[{"[", "4", "]"}], "]"}], "<", "0"}]}], ",", 
+            RowBox[{"Missing", "[", "]"}], ",", 
+            RowBox[{"Around", "[", 
+             RowBox[{
+              RowBox[{"#", "[", 
+               RowBox[{"[", "2", "]"}], "]"}], ",", 
+              RowBox[{"{", 
+               RowBox[{
+                RowBox[{"#", "[", 
+                 RowBox[{"[", "3", "]"}], "]"}], ",", 
+                RowBox[{"#", "[", 
+                 RowBox[{"[", "4", "]"}], "]"}]}], "}"}]}], "]"}]}], "]"}]}], 
+         "}"}], "&"}], "/@", 
+       RowBox[{"SortBy", "[", 
+        RowBox[{
+         RowBox[{"Transpose", "[", 
+          RowBox[{"{", 
+           RowBox[{
+           "selectedcentrality", ",", "selectedvalues", ",", 
+            "selectedlowererrors", ",", "selecteduppererrors"}], "}"}], "]"}],
+          ",", "First"}], "]"}]}]}], ";", "\[IndentingNewLine]", 
+     RowBox[{"{", 
+      RowBox[{"labels", ",", "formatteddata"}], "}"}]}]}], 
+   "\[IndentingNewLine]", "]"}]}]], "Input",
+ CellChangeTimes->{{3.9466999405202827`*^9, 3.94670015288159*^9}, {
+  3.946700188032708*^9, 3.946700335635198*^9}, {3.946700377548191*^9, 
+  3.9467004346270657`*^9}, {3.946700503243843*^9, 3.9467005902325363`*^9}, {
+  3.9467006491707478`*^9, 3.9467008115254374`*^9}, {3.946700846674485*^9, 
+  3.946700883000435*^9}, {3.946700914370508*^9, 3.9467009481086197`*^9}, {
+  3.946701029593342*^9, 3.946701482809379*^9}, {3.946701534206897*^9, 
+  3.946701638867399*^9}, {3.946702412430851*^9, 3.946702491256734*^9}},
+ CellLabel->
+  "In[1152]:=",ExpressionUUID->"98696bdf-913e-4d4a-b1c8-b69f07301fce"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"LoadDataBinnedObservable", "[", 
+   RowBox[{"obs_", ",", "centinput_", ",", "eseinput_"}], "]"}], ":=", 
+  RowBox[{"Module", "[", 
+   RowBox[{
+    RowBox[{"{", 
+     RowBox[{
+     "centvalue", ",", "esevalue", ",", "centesesettings", ",", "labels", ",",
+       "centrality", ",", "dcentrality", ",", "ESE", ",", "dESE", ",", "bin", 
+      ",", "values", ",", "lowererrors", ",", "uppererrors", ",", 
+      "centselection", ",", "eseselection", ",", "selectedvalues", ",", 
+      "selectedlowererrors", ",", "selecteduppererrors", ",", 
+      "formatteddata"}], "}"}], ",", "\[IndentingNewLine]", 
+    RowBox[{
+     RowBox[{"centvalue", "=", 
+      RowBox[{"Round", "[", 
+       RowBox[{
+        RowBox[{"{", 
+         RowBox[{
+          FractionBox[
+           RowBox[{
+            RowBox[{"centinput", "[", 
+             RowBox[{"[", "2", "]"}], "]"}], "+", 
+            RowBox[{"centinput", "[", 
+             RowBox[{"[", "1", "]"}], "]"}]}], "2"], ",", 
+          FractionBox[
+           RowBox[{
+            RowBox[{"centinput", "[", 
+             RowBox[{"[", "2", "]"}], "]"}], "-", 
+            RowBox[{"centinput", "[", 
+             RowBox[{"[", "1", "]"}], "]"}]}], "2"]}], "}"}], ",", "0.0001"}],
+        "]"}]}], ";", "\[IndentingNewLine]", 
+     RowBox[{"esevalue", "=", 
+      RowBox[{"Round", "[", 
+       RowBox[{
+        RowBox[{"{", 
+         RowBox[{
+          FractionBox[
+           RowBox[{
+            RowBox[{"eseinput", "[", 
+             RowBox[{"[", "2", "]"}], "]"}], "+", 
+            RowBox[{"eseinput", "[", 
+             RowBox[{"[", "1", "]"}], "]"}]}], "2"], ",", 
+          FractionBox[
+           RowBox[{
+            RowBox[{"eseinput", "[", 
+             RowBox[{"[", "2", "]"}], "]"}], "-", 
+            RowBox[{"eseinput", "[", 
+             RowBox[{"[", "1", "]"}], "]"}]}], "2"]}], "}"}], ",", "0.0001"}],
+        "]"}]}], ";", "\[IndentingNewLine]", 
+     RowBox[{"centesesettings", "=", 
+      RowBox[{"Join", "[", 
+       RowBox[{
+        RowBox[{"StringSplit", "[", 
+         RowBox[{
+          RowBox[{
+           RowBox[{"StringSplit", "[", 
+            RowBox[{"obs", ",", "\"\</\>\""}], "]"}], "[", 
+           RowBox[{"[", "3", "]"}], "]"}], ",", "\"\<binned\>\""}], "]"}], 
+        ",", 
+        RowBox[{"{", "\"\<ESE\>\"", "}"}]}], "]"}]}], ";", 
+     "\[IndentingNewLine]", 
+     RowBox[{"labels", "=", 
+      RowBox[{"Import", "[", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"NotebookDirectory", "[", "]"}], "<>", "\"\<PbPb.h5\>\""}], 
+        ",", 
+        RowBox[{"obs", "<>", "\"\</labelsWolfram\>\""}]}], "]"}]}], ";", 
+     "\[IndentingNewLine]", 
+     RowBox[{"centrality", "=", 
+      RowBox[{"Round", "[", 
+       RowBox[{
+        RowBox[{"Import", "[", 
+         RowBox[{
+          RowBox[{
+           RowBox[{"NotebookDirectory", "[", "]"}], "<>", "\"\<PbPb.h5\>\""}],
+           ",", 
+          RowBox[{"\"\</\>\"", "<>", 
+           RowBox[{"centesesettings", "[", 
+            RowBox[{"[", "1", "]"}], "]"}]}]}], "]"}], ",", "0.0001"}], 
+       "]"}]}], ";", "\[IndentingNewLine]", 
+     RowBox[{"dcentrality", "=", 
+      RowBox[{"Round", "[", 
+       RowBox[{
+        RowBox[{"Import", "[", 
+         RowBox[{
+          RowBox[{
+           RowBox[{"NotebookDirectory", "[", "]"}], "<>", "\"\<PbPb.h5\>\""}],
+           ",", 
+          RowBox[{"\"\</d\>\"", "<>", 
+           RowBox[{"centesesettings", "[", 
+            RowBox[{"[", "1", "]"}], "]"}]}]}], "]"}], ",", "0.0001"}], 
+       "]"}]}], ";", "\[IndentingNewLine]", 
+     RowBox[{"ESE", "=", 
+      RowBox[{"Round", "[", 
+       RowBox[{
+        RowBox[{"Import", "[", 
+         RowBox[{
+          RowBox[{
+           RowBox[{"NotebookDirectory", "[", "]"}], "<>", "\"\<PbPb.h5\>\""}],
+           ",", 
+          RowBox[{"\"\</\>\"", "<>", 
+           RowBox[{"centesesettings", "[", 
+            RowBox[{"[", "2", "]"}], "]"}]}]}], "]"}], ",", "0.0001"}], 
+       "]"}]}], ";", "\[IndentingNewLine]", 
+     RowBox[{"dESE", "=", 
+      RowBox[{"Round", "[", 
+       RowBox[{
+        RowBox[{"Import", "[", 
+         RowBox[{
+          RowBox[{
+           RowBox[{"NotebookDirectory", "[", "]"}], "<>", "\"\<PbPb.h5\>\""}],
+           ",", 
+          RowBox[{"\"\</d\>\"", "<>", 
+           RowBox[{"centesesettings", "[", 
+            RowBox[{"[", "2", "]"}], "]"}]}]}], "]"}], ",", "0.0001"}], 
+       "]"}]}], ";", "\[IndentingNewLine]", 
+     RowBox[{"bin", "=", 
+      RowBox[{"Import", "[", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"NotebookDirectory", "[", "]"}], "<>", "\"\<PbPb.h5\>\""}], 
+        ",", 
+        RowBox[{"obs", "<>", "\"\</bin\>\""}]}], "]"}]}], ";", 
+     "\[IndentingNewLine]", 
+     RowBox[{"values", "=", 
+      RowBox[{"Import", "[", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"NotebookDirectory", "[", "]"}], "<>", "\"\<PbPb.h5\>\""}], 
+        ",", 
+        RowBox[{"obs", "<>", "\"\</values\>\""}]}], "]"}]}], ";", 
+     "\[IndentingNewLine]", 
+     RowBox[{"lowererrors", "=", 
+      RowBox[{"Import", "[", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"NotebookDirectory", "[", "]"}], "<>", "\"\<PbPb.h5\>\""}], 
+        ",", 
+        RowBox[{"obs", "<>", "\"\</lowererrors\>\""}]}], "]"}]}], ";", 
+     "\[IndentingNewLine]", 
+     RowBox[{"uppererrors", "=", 
+      RowBox[{"Import", "[", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"NotebookDirectory", "[", "]"}], "<>", "\"\<PbPb.h5\>\""}], 
+        ",", 
+        RowBox[{"obs", "<>", "\"\</uppererrors\>\""}]}], "]"}]}], ";", 
+     "\[IndentingNewLine]", 
+     RowBox[{"centselection", "=", 
+      RowBox[{
+       RowBox[{"(", 
+        RowBox[{
+         RowBox[{"Position", "[", 
+          RowBox[{
+           RowBox[{"Transpose", "[", 
+            RowBox[{"{", 
+             RowBox[{"centrality", ",", "dcentrality"}], "}"}], "]"}], ",", 
+           "centvalue"}], "]"}], "//", "Flatten"}], ")"}], "[", 
+       RowBox[{"[", "1", "]"}], "]"}]}], ";", "\[IndentingNewLine]", 
+     RowBox[{"eseselection", "=", 
+      RowBox[{
+       RowBox[{"(", 
+        RowBox[{
+         RowBox[{"Position", "[", 
+          RowBox[{
+           RowBox[{"Transpose", "[", 
+            RowBox[{"{", 
+             RowBox[{"ESE", ",", "dESE"}], "}"}], "]"}], ",", "esevalue"}], 
+          "]"}], "//", "Flatten"}], ")"}], "[", 
+       RowBox[{"[", "1", "]"}], "]"}]}], ";", "\[IndentingNewLine]", 
+     RowBox[{"selectedvalues", "=", 
+      RowBox[{"values", "[", 
+       RowBox[{"[", 
+        RowBox[{"centselection", ",", "eseselection"}], "]"}], "]"}]}], ";", 
+     "\[IndentingNewLine]", 
+     RowBox[{"selectedlowererrors", "=", 
+      RowBox[{"lowererrors", "[", 
+       RowBox[{"[", 
+        RowBox[{"centselection", ",", "eseselection"}], "]"}], "]"}]}], ";", 
+     "\[IndentingNewLine]", 
+     RowBox[{"selecteduppererrors", "=", 
+      RowBox[{"uppererrors", "[", 
+       RowBox[{"[", 
+        RowBox[{"centselection", ",", "eseselection"}], "]"}], "]"}]}], ";", 
+     "\[IndentingNewLine]", 
+     RowBox[{"formatteddata", "=", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"{", 
+         RowBox[{
+          RowBox[{"#", "[", 
+           RowBox[{"[", "1", "]"}], "]"}], ",", 
+          RowBox[{"If", "[", 
+           RowBox[{
+            RowBox[{
+             RowBox[{
+              RowBox[{"#", "[", 
+               RowBox[{"[", "3", "]"}], "]"}], "<", "0"}], "||", 
+             RowBox[{
+              RowBox[{"#", "[", 
+               RowBox[{"[", "4", "]"}], "]"}], "<", "0"}]}], ",", 
+            RowBox[{"Missing", "[", "]"}], ",", 
+            RowBox[{"Around", "[", 
+             RowBox[{
+              RowBox[{"#", "[", 
+               RowBox[{"[", "2", "]"}], "]"}], ",", 
+              RowBox[{"{", 
+               RowBox[{
+                RowBox[{"#", "[", 
+                 RowBox[{"[", "3", "]"}], "]"}], ",", 
+                RowBox[{"#", "[", 
+                 RowBox[{"[", "4", "]"}], "]"}]}], "}"}]}], "]"}]}], "]"}]}], 
+         "}"}], "&"}], "/@", 
+       RowBox[{"SortBy", "[", 
+        RowBox[{
+         RowBox[{"Transpose", "[", 
+          RowBox[{"{", 
+           RowBox[{
+           "bin", ",", "selectedvalues", ",", "selectedlowererrors", ",", 
+            "selecteduppererrors"}], "}"}], "]"}], ",", "First"}], "]"}]}]}], 
+     ";", "\[IndentingNewLine]", 
+     RowBox[{"{", 
+      RowBox[{"labels", ",", "formatteddata"}], "}"}]}]}], 
+   "\[IndentingNewLine]", "]"}]}]], "Input",
+ CellChangeTimes->{{3.946702506729197*^9, 3.9467027634786043`*^9}, {
+  3.946702802563283*^9, 3.946703096057743*^9}, {3.9467040412030888`*^9, 
+  3.9467040482376842`*^9}, {3.946704094899081*^9, 3.946704256301889*^9}, {
+  3.9467087199853992`*^9, 3.9467087832962093`*^9}},
+ CellLabel->
+  "In[1983]:=",ExpressionUUID->"0a2af1c7-f979-42e5-a5db-d2d47494a655"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"LoadDataDoubleBinnedObservable", "[", 
+   RowBox[{"obs_", ",", "centinput_", ",", "eseinput_"}], "]"}], ":=", 
+  RowBox[{"Module", "[", 
+   RowBox[{
+    RowBox[{"{", 
+     RowBox[{
+     "centvalue", ",", "esevalue", ",", "centesesettings", ",", "labels", ",",
+       "centrality", ",", "dcentrality", ",", "ESE", ",", "dESE", ",", 
+      "primarybin", ",", "secondarybin", ",", "values", ",", "lowererrors", 
+      ",", "uppererrors", ",", "centselection", ",", "eseselection", ",", 
+      "combinedbins", ",", "selectedvalues", ",", "selectedlowererrors", ",", 
+      "selecteduppererrors", ",", "formatteddata"}], "}"}], ",", 
+    "\[IndentingNewLine]", 
+    RowBox[{
+     RowBox[{"centvalue", "=", 
+      RowBox[{"Round", "[", 
+       RowBox[{
+        RowBox[{"{", 
+         RowBox[{
+          FractionBox[
+           RowBox[{
+            RowBox[{"centinput", "[", 
+             RowBox[{"[", "2", "]"}], "]"}], "+", 
+            RowBox[{"centinput", "[", 
+             RowBox[{"[", "1", "]"}], "]"}]}], "2"], ",", 
+          FractionBox[
+           RowBox[{
+            RowBox[{"centinput", "[", 
+             RowBox[{"[", "2", "]"}], "]"}], "-", 
+            RowBox[{"centinput", "[", 
+             RowBox[{"[", "1", "]"}], "]"}]}], "2"]}], "}"}], ",", "0.0001"}],
+        "]"}]}], ";", "\[IndentingNewLine]", 
+     RowBox[{"esevalue", "=", 
+      RowBox[{"Round", "[", 
+       RowBox[{
+        RowBox[{"{", 
+         RowBox[{
+          FractionBox[
+           RowBox[{
+            RowBox[{"eseinput", "[", 
+             RowBox[{"[", "2", "]"}], "]"}], "+", 
+            RowBox[{"eseinput", "[", 
+             RowBox[{"[", "1", "]"}], "]"}]}], "2"], ",", 
+          FractionBox[
+           RowBox[{
+            RowBox[{"eseinput", "[", 
+             RowBox[{"[", "2", "]"}], "]"}], "-", 
+            RowBox[{"eseinput", "[", 
+             RowBox[{"[", "1", "]"}], "]"}]}], "2"]}], "}"}], ",", "0.0001"}],
+        "]"}]}], ";", "\[IndentingNewLine]", 
+     RowBox[{"centesesettings", "=", 
+      RowBox[{"Join", "[", 
+       RowBox[{
+        RowBox[{"StringSplit", "[", 
+         RowBox[{
+          RowBox[{
+           RowBox[{"StringSplit", "[", 
+            RowBox[{"obs", ",", "\"\</\>\""}], "]"}], "[", 
+           RowBox[{"[", "3", "]"}], "]"}], ",", "\"\<binned\>\""}], "]"}], 
+        ",", 
+        RowBox[{"{", "\"\<ESE\>\"", "}"}]}], "]"}]}], ";", 
+     "\[IndentingNewLine]", 
+     RowBox[{"labels", "=", 
+      RowBox[{"Import", "[", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"NotebookDirectory", "[", "]"}], "<>", "\"\<PbPb.h5\>\""}], 
+        ",", 
+        RowBox[{"obs", "<>", "\"\</labelsWolfram\>\""}]}], "]"}]}], ";", 
+     "\[IndentingNewLine]", 
+     RowBox[{"centrality", "=", 
+      RowBox[{"Round", "[", 
+       RowBox[{
+        RowBox[{"Import", "[", 
+         RowBox[{
+          RowBox[{
+           RowBox[{"NotebookDirectory", "[", "]"}], "<>", "\"\<PbPb.h5\>\""}],
+           ",", 
+          RowBox[{"\"\</\>\"", "<>", 
+           RowBox[{"centesesettings", "[", 
+            RowBox[{"[", "1", "]"}], "]"}]}]}], "]"}], ",", "0.0001"}], 
+       "]"}]}], ";", "\[IndentingNewLine]", 
+     RowBox[{"dcentrality", "=", 
+      RowBox[{"Round", "[", 
+       RowBox[{
+        RowBox[{"Import", "[", 
+         RowBox[{
+          RowBox[{
+           RowBox[{"NotebookDirectory", "[", "]"}], "<>", "\"\<PbPb.h5\>\""}],
+           ",", 
+          RowBox[{"\"\</d\>\"", "<>", 
+           RowBox[{"centesesettings", "[", 
+            RowBox[{"[", "1", "]"}], "]"}]}]}], "]"}], ",", "0.0001"}], 
+       "]"}]}], ";", "\[IndentingNewLine]", 
+     RowBox[{"ESE", "=", 
+      RowBox[{"Round", "[", 
+       RowBox[{
+        RowBox[{"Import", "[", 
+         RowBox[{
+          RowBox[{
+           RowBox[{"NotebookDirectory", "[", "]"}], "<>", "\"\<PbPb.h5\>\""}],
+           ",", 
+          RowBox[{"\"\</\>\"", "<>", 
+           RowBox[{"centesesettings", "[", 
+            RowBox[{"[", "2", "]"}], "]"}]}]}], "]"}], ",", "0.0001"}], 
+       "]"}]}], ";", "\[IndentingNewLine]", 
+     RowBox[{"dESE", "=", 
+      RowBox[{"Round", "[", 
+       RowBox[{
+        RowBox[{"Import", "[", 
+         RowBox[{
+          RowBox[{
+           RowBox[{"NotebookDirectory", "[", "]"}], "<>", "\"\<PbPb.h5\>\""}],
+           ",", 
+          RowBox[{"\"\</d\>\"", "<>", 
+           RowBox[{"centesesettings", "[", 
+            RowBox[{"[", "2", "]"}], "]"}]}]}], "]"}], ",", "0.0001"}], 
+       "]"}]}], ";", "\[IndentingNewLine]", 
+     RowBox[{"primarybin", "=", 
+      RowBox[{"Import", "[", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"NotebookDirectory", "[", "]"}], "<>", "\"\<PbPb.h5\>\""}], 
+        ",", 
+        RowBox[{"obs", "<>", "\"\</primarybin\>\""}]}], "]"}]}], ";", 
+     "\[IndentingNewLine]", 
+     RowBox[{"secondarybin", "=", 
+      RowBox[{"Import", "[", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"NotebookDirectory", "[", "]"}], "<>", "\"\<PbPb.h5\>\""}], 
+        ",", 
+        RowBox[{"obs", "<>", "\"\</secondarybin\>\""}]}], "]"}]}], ";", 
+     "\[IndentingNewLine]", 
+     RowBox[{"values", "=", 
+      RowBox[{"Import", "[", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"NotebookDirectory", "[", "]"}], "<>", "\"\<PbPb.h5\>\""}], 
+        ",", 
+        RowBox[{"obs", "<>", "\"\</values\>\""}]}], "]"}]}], ";", 
+     "\[IndentingNewLine]", 
+     RowBox[{"lowererrors", "=", 
+      RowBox[{"Import", "[", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"NotebookDirectory", "[", "]"}], "<>", "\"\<PbPb.h5\>\""}], 
+        ",", 
+        RowBox[{"obs", "<>", "\"\</lowererrors\>\""}]}], "]"}]}], ";", 
+     "\[IndentingNewLine]", 
+     RowBox[{"uppererrors", "=", 
+      RowBox[{"Import", "[", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"NotebookDirectory", "[", "]"}], "<>", "\"\<PbPb.h5\>\""}], 
+        ",", 
+        RowBox[{"obs", "<>", "\"\</uppererrors\>\""}]}], "]"}]}], ";", 
+     "\[IndentingNewLine]", 
+     RowBox[{"centselection", "=", 
+      RowBox[{
+       RowBox[{"(", 
+        RowBox[{
+         RowBox[{"Position", "[", 
+          RowBox[{
+           RowBox[{"Transpose", "[", 
+            RowBox[{"{", 
+             RowBox[{"centrality", ",", "dcentrality"}], "}"}], "]"}], ",", 
+           "centvalue"}], "]"}], "//", "Flatten"}], ")"}], "[", 
+       RowBox[{"[", "1", "]"}], "]"}]}], ";", "\[IndentingNewLine]", 
+     RowBox[{"eseselection", "=", 
+      RowBox[{
+       RowBox[{"(", 
+        RowBox[{
+         RowBox[{"Position", "[", 
+          RowBox[{
+           RowBox[{"Transpose", "[", 
+            RowBox[{"{", 
+             RowBox[{"ESE", ",", "dESE"}], "}"}], "]"}], ",", "esevalue"}], 
+          "]"}], "//", "Flatten"}], ")"}], "[", 
+       RowBox[{"[", "1", "]"}], "]"}]}], ";", "\[IndentingNewLine]", 
+     RowBox[{"combinedbins", "=", 
+      RowBox[{"Flatten", "[", 
+       RowBox[{
+        RowBox[{"Table", "[", 
+         RowBox[{
+          RowBox[{"{", 
+           RowBox[{
+            RowBox[{"primarybin", "[", 
+             RowBox[{"[", "i", "]"}], "]"}], ",", 
+            RowBox[{"secondarybin", "[", 
+             RowBox[{"[", "j", "]"}], "]"}]}], "}"}], ",", 
+          RowBox[{"{", 
+           RowBox[{"i", ",", "1", ",", 
+            RowBox[{"Length", "[", "primarybin", "]"}]}], "}"}], ",", 
+          RowBox[{"{", 
+           RowBox[{"j", ",", "1", ",", 
+            RowBox[{"Length", "[", "secondarybin", "]"}]}], "}"}]}], "]"}], 
+        ",", "1"}], "]"}]}], ";", "\[IndentingNewLine]", 
+     RowBox[{"selectedvalues", "=", 
+      RowBox[{
+       RowBox[{"values", "[", 
+        RowBox[{"[", 
+         RowBox[{"centselection", ",", "eseselection"}], "]"}], "]"}], "//", 
+       "Flatten"}]}], ";", "\[IndentingNewLine]", 
+     RowBox[{"selectedlowererrors", "=", 
+      RowBox[{
+       RowBox[{"lowererrors", "[", 
+        RowBox[{"[", 
+         RowBox[{"centselection", ",", "eseselection"}], "]"}], "]"}], "//", 
+       "Flatten"}]}], ";", "\[IndentingNewLine]", 
+     RowBox[{"selecteduppererrors", "=", 
+      RowBox[{
+       RowBox[{"uppererrors", "[", 
+        RowBox[{"[", 
+         RowBox[{"centselection", ",", "eseselection"}], "]"}], "]"}], "//", 
+       "Flatten"}]}], ";", "\[IndentingNewLine]", 
+     RowBox[{"formatteddata", "=", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"{", 
+         RowBox[{
+          RowBox[{"#", "[", 
+           RowBox[{"[", 
+            RowBox[{"1", ",", "1"}], "]"}], "]"}], ",", 
+          RowBox[{"#", "[", 
+           RowBox[{"[", 
+            RowBox[{"1", ",", "2"}], "]"}], "]"}], ",", 
+          RowBox[{"If", "[", 
+           RowBox[{
+            RowBox[{
+             RowBox[{
+              RowBox[{"#", "[", 
+               RowBox[{"[", "3", "]"}], "]"}], "<", "0"}], "||", 
+             RowBox[{
+              RowBox[{"#", "[", 
+               RowBox[{"[", "4", "]"}], "]"}], "<", "0"}]}], ",", 
+            RowBox[{"Missing", "[", "]"}], ",", 
+            RowBox[{"Around", "[", 
+             RowBox[{
+              RowBox[{"#", "[", 
+               RowBox[{"[", "2", "]"}], "]"}], ",", 
+              RowBox[{"{", 
+               RowBox[{
+                RowBox[{"#", "[", 
+                 RowBox[{"[", "3", "]"}], "]"}], ",", 
+                RowBox[{"#", "[", 
+                 RowBox[{"[", "4", "]"}], "]"}]}], "}"}]}], "]"}]}], "]"}]}], 
+         "}"}], "&"}], "/@", 
+       RowBox[{"Transpose", "[", 
+        RowBox[{"{", 
+         RowBox[{
+         "combinedbins", ",", "selectedvalues", ",", "selectedlowererrors", 
+          ",", "selecteduppererrors"}], "}"}], "]"}]}]}], ";", 
+     "\[IndentingNewLine]", 
+     RowBox[{"{", 
+      RowBox[{"labels", ",", "formatteddata"}], "}"}]}]}], 
+   "\[IndentingNewLine]", "]"}]}]], "Input",
+ CellChangeTimes->{{3.946708969894038*^9, 3.946709050590863*^9}, {
+  3.946709129554892*^9, 3.946709150729821*^9}, {3.946709181498893*^9, 
+  3.946709346422043*^9}, {3.946709384626348*^9, 3.94670955130894*^9}},
+ CellLabel->
+  "In[2550]:=",ExpressionUUID->"b0cddc47-cf82-436b-bf54-30cad0f46236"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{
+   RowBox[{
+    RowBox[{"{", 
+     RowBox[{
+      RowBox[{"#", "[", 
+       RowBox[{"[", 
+        RowBox[{"1", ",", "5"}], "]"}], "]"}], ",", 
+      RowBox[{"#", "[", 
+       RowBox[{"[", "2", "]"}], "]"}]}], "}"}], "&"}], "/@", 
+   RowBox[{"(", 
+    RowBox[{"LoadDataIntegratedObservable", "/@", 
+     RowBox[{"{", 
+      RowBox[{
+      "\"\</numevents\>\"", ",", "\"\</numtotaloversamples\>\"", ",", 
+       "\"\</percentagefailedevents\>\"", ",", "\"\</nummismatcherrors\>\"", 
+       ",", "\"\</crosssection\>\""}], "}"}]}], ")"}]}], "//", 
+  "TableForm"}]], "Input",
+ CellChangeTimes->{{3.946699596288652*^9, 3.946699691708313*^9}, {
+  3.946699873808784*^9, 3.9466998747277184`*^9}, {3.9466999078072443`*^9, 
+  3.946699910361991*^9}},
+ CellLabel->
+  "In[2568]:=",ExpressionUUID->"b14c494b-b9c6-428e-84fb-f7097626b7a2"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{
+   RowBox[{"ListLogPlot", "[", 
+    RowBox[{
+     RowBox[{"#", "[", 
+      RowBox[{"[", 
+       RowBox[{";;", ",", "2"}], "]"}], "]"}], ",", 
+     RowBox[{"Joined", "->", "True"}], ",", 
+     RowBox[{"Frame", "->", "True"}], ",", 
+     RowBox[{"FrameLabel", "->", 
+      RowBox[{"#", "[", 
+       RowBox[{"[", 
+        RowBox[{"1", ",", "1", ",", 
+         RowBox[{"{", 
+          RowBox[{"1", ",", "5"}], "}"}]}], "]"}], "]"}]}], ",", 
+     RowBox[{"ImageSize", "->", "500"}], ",", 
+     RowBox[{"BaseStyle", "->", "15"}], ",", 
+     RowBox[{"FrameStyle", "->", "Black"}], ",", 
+     RowBox[{"PlotStyle", "->", 
+      RowBox[{"Table", "[", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"ColorData", "[", "\"\<Rainbow\>\"", "]"}], "[", 
+         FractionBox["i", 
+          RowBox[{
+           RowBox[{"Length", "[", "#", "]"}], "-", "1"}]], "]"}], ",", 
+        RowBox[{"{", 
+         RowBox[{"i", ",", "0", ",", 
+          RowBox[{
+           RowBox[{"Length", "[", "#", "]"}], "-", "1"}]}], "}"}]}], "]"}]}], 
+     ",", 
+     RowBox[{"PlotRange", "->", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"{", 
+         RowBox[{"0", ",", "120"}], "}"}], ",", "Automatic"}], "}"}]}], ",", 
+     RowBox[{"PlotLegends", "->", 
+      RowBox[{"Placed", "[", 
+       RowBox[{
+        RowBox[{"#", "[", 
+         RowBox[{"[", 
+          RowBox[{";;", ",", "1", ",", "6"}], "]"}], "]"}], ",", 
+        RowBox[{"{", 
+         RowBox[{"0.9", ",", "0.6"}], "}"}]}], "]"}]}]}], "]"}], "&"}], "@", 
+  RowBox[{"(", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"LoadDataSingleObservable", "[", 
+      RowBox[{
+       RowBox[{
+       "\"\</multiplicity\>\"", "<>", "#", "<>", 
+        "\"\</ALICETPC/centralitybinned\>\""}], ",", "bestlist", ",", 
+       RowBox[{"{", 
+        RowBox[{"0", ",", "100"}], "}"}]}], "]"}], "&"}], "/@", 
+    RowBox[{"{", 
+     RowBox[{
+     "\"\<chargedpion\>\"", ",", "\"\<chargedkaon\>\"", ",", "\"\<proton\>\"",
+       ",", "\"\<lambda\>\"", ",", "\"\<chargedxi\>\"", ",", 
+      "\"\<omega\>\""}], "}"}]}], ")"}]}]], "Input",
+ CellChangeTimes->{{3.930889626763097*^9, 3.9308897113349237`*^9}, {
+  3.930889799711882*^9, 3.930889975753256*^9}, {3.930894664070285*^9, 
+  3.930894664694067*^9}},
+ CellLabel->"In[7]:=",ExpressionUUID->"8159a764-d3e8-4446-92da-e26b9efab94e"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{
+   RowBox[{"ListPlot", "[", 
+    RowBox[{
+     RowBox[{"#", "[", 
+      RowBox[{"[", 
+       RowBox[{";;", ",", "2"}], "]"}], "]"}], ",", 
+     RowBox[{"Joined", "->", "True"}], ",", 
+     RowBox[{"Frame", "->", "True"}], ",", 
+     RowBox[{"FrameLabel", "->", 
+      RowBox[{"#", "[", 
+       RowBox[{"[", 
+        RowBox[{"1", ",", "1", ",", 
+         RowBox[{"{", 
+          RowBox[{"1", ",", "5"}], "}"}]}], "]"}], "]"}]}], ",", 
+     RowBox[{"ImageSize", "->", "500"}], ",", 
+     RowBox[{"BaseStyle", "->", "15"}], ",", 
+     RowBox[{"FrameStyle", "->", "Black"}], ",", 
+     RowBox[{"PlotStyle", "->", 
+      RowBox[{"Table", "[", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"ColorData", "[", "\"\<Rainbow\>\"", "]"}], "[", 
+         FractionBox["i", 
+          RowBox[{
+           RowBox[{"Length", "[", "#", "]"}], "-", "1"}]], "]"}], ",", 
+        RowBox[{"{", 
+         RowBox[{"i", ",", "0", ",", 
+          RowBox[{
+           RowBox[{"Length", "[", "#", "]"}], "-", "1"}]}], "}"}]}], "]"}]}], 
+     ",", 
+     RowBox[{"PlotRange", "->", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"{", 
+         RowBox[{"0", ",", "120"}], "}"}], ",", "Automatic"}], "}"}]}], ",", 
+     RowBox[{"PlotLegends", "->", 
+      RowBox[{"Placed", "[", 
+       RowBox[{
+        RowBox[{"#", "[", 
+         RowBox[{"[", 
+          RowBox[{";;", ",", "1", ",", "6"}], "]"}], "]"}], ",", 
+        RowBox[{"{", 
+         RowBox[{"0.9", ",", "0.6"}], "}"}]}], "]"}]}]}], "]"}], "&"}], "@", 
+  RowBox[{"(", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"LoadDataSingleObservable", "[", 
+      RowBox[{
+       RowBox[{
+       "\"\</meanpt\>\"", "<>", "#", "<>", 
+        "\"\</ALICETPC/centralitybinned\>\""}], ",", "bestlist", ",", 
+       RowBox[{"{", 
+        RowBox[{"0", ",", "100"}], "}"}]}], "]"}], "&"}], "/@", 
+    RowBox[{"{", 
+     RowBox[{
+     "\"\<chargedpion\>\"", ",", "\"\<chargedkaon\>\"", ",", "\"\<proton\>\"",
+       ",", "\"\<lambda\>\"", ",", "\"\<chargedxi\>\"", ",", 
+      "\"\<omega\>\""}], "}"}]}], ")"}]}]], "Input",
+ CellChangeTimes->{{3.930890021600172*^9, 3.930890210964587*^9}, {
+  3.930894673406229*^9, 3.9308946740969152`*^9}},
+ CellLabel->"In[6]:=",ExpressionUUID->"8df5bbb1-92ee-4325-9975-57794a22c087"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"Partition", "[", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"Function", "[", 
+      RowBox[{"addition", ",", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"ListPlot", "[", 
+          RowBox[{
+           RowBox[{"#", "[", 
+            RowBox[{"[", "2", "]"}], "]"}], ",", 
+           RowBox[{"Joined", "->", "True"}], ",", 
+           RowBox[{"Frame", "->", "True"}], ",", 
+           RowBox[{"FrameLabel", "->", 
+            RowBox[{"#", "[", 
+             RowBox[{"[", 
+              RowBox[{"1", ",", 
+               RowBox[{"{", 
+                RowBox[{"1", ",", "5"}], "}"}]}], "]"}], "]"}]}], ",", 
+           RowBox[{"ImageSize", "->", "500"}], ",", 
+           RowBox[{"BaseStyle", "->", "15"}], ",", 
+           RowBox[{"FrameStyle", "->", "Black"}], ",", 
+           RowBox[{"PlotStyle", "->", 
+            RowBox[{
+             RowBox[{"ColorData", "[", "\"\<Rainbow\>\"", "]"}], "[", "0.2", 
+             "]"}]}]}], "]"}], "&"}], "@", 
+        RowBox[{"LoadDataSingleObservable", "[", 
+         RowBox[{
+          RowBox[{
+          "\"\</ptfluctuationscharged\>\"", "<>", "addition", "<>", 
+           "\"\</ALICETPC/centralitybinned\>\""}], ",", "bestlist", ",", 
+          RowBox[{"{", 
+           RowBox[{"0", ",", "100"}], "}"}]}], "]"}]}]}], "]"}], "/@", 
+     RowBox[{"{", 
+      RowBox[{
+      "\"\<\>\"", ",", "\"\<standardizedskewness\>\"", ",", 
+       "\"\<intensiveskewness\>\"", ",", "\"\<standardizedkurtosis\>\""}], 
+      "}"}]}], ",", "2"}], "]"}], "//", "TableForm"}]], "Input",
+ CellChangeTimes->{{3.9308946926665573`*^9, 3.9308948010070143`*^9}, {
+  3.930894889441181*^9, 3.930894976545135*^9}},
+ CellLabel->"In[7]:=",ExpressionUUID->"3a797bfb-1425-4ab8-a177-cedc4fe3ea9b"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{
+   RowBox[{"ListPlot", "[", 
+    RowBox[{
+     RowBox[{"#", "[", 
+      RowBox[{"[", 
+       RowBox[{";;", ",", "2"}], "]"}], "]"}], ",", 
+     RowBox[{"Joined", "->", "True"}], ",", 
+     RowBox[{"Frame", "->", "True"}], ",", 
+     RowBox[{"FrameLabel", "->", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"#", "[", 
+         RowBox[{"[", 
+          RowBox[{"1", ",", "1", ",", "1"}], "]"}], "]"}], ",", 
+        "\"\<\!\(\*SubscriptBox[\(v\), \(n\)]\){k}\>\""}], "}"}]}], ",", 
+     RowBox[{"ImageSize", "->", "500"}], ",", 
+     RowBox[{"BaseStyle", "->", "15"}], ",", 
+     RowBox[{"FrameStyle", "->", "Black"}], ",", 
+     RowBox[{"PlotStyle", "->", 
+      RowBox[{"Table", "[", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"ColorData", "[", "\"\<Rainbow\>\"", "]"}], "[", 
+         FractionBox["i", 
+          RowBox[{
+           RowBox[{"Length", "[", "#", "]"}], "-", "1"}]], "]"}], ",", 
+        RowBox[{"{", 
+         RowBox[{"i", ",", "0", ",", 
+          RowBox[{
+           RowBox[{"Length", "[", "#", "]"}], "-", "1"}]}], "}"}]}], "]"}]}], 
+     ",", 
+     RowBox[{"PlotRange", "->", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"{", 
+         RowBox[{"0", ",", "100"}], "}"}], ",", 
+        RowBox[{"{", 
+         RowBox[{"0", ",", "0.12"}], "}"}]}], "}"}]}], ",", 
+     RowBox[{"PlotLegends", "->", 
+      RowBox[{"Placed", "[", 
+       RowBox[{
+        RowBox[{"#", "[", 
+         RowBox[{"[", 
+          RowBox[{";;", ",", "1", ",", "5"}], "]"}], "]"}], ",", 
+        RowBox[{"{", 
+         RowBox[{"0.9", ",", "0.7"}], "}"}]}], "]"}]}]}], "]"}], "&"}], "@", 
+  RowBox[{"(", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"LoadDataSingleObservable", "[", 
+      RowBox[{
+       RowBox[{"#", "<>", "\"\</ALICETPC/centralitybinned\>\""}], ",", 
+       "bestlist", ",", 
+       RowBox[{"{", 
+        RowBox[{"0", ",", "100"}], "}"}]}], "]"}], "&"}], "/@", 
+    RowBox[{"{", 
+     RowBox[{
+     "\"\<v2chargedcumulantsbrak2\>\"", ",", 
+      "\"\<v2chargedcumulantsbrak4\>\"", ",", 
+      "\"\<v3chargedcumulantsbrak2\>\"", ",", 
+      "\"\<v4chargedcumulantsbrak2\>\"", ",", 
+      "\"\<v5chargedcumulantsbrak2\>\""}], "}"}]}], ")"}]}]], "Input",
+ CellChangeTimes->{{3.9308950237589684`*^9, 3.930895084378277*^9}, {
+  3.930895275825741*^9, 3.93089540113477*^9}},
+ CellLabel->"In[8]:=",ExpressionUUID->"1c79ab97-8645-4019-af22-8e5e5a64c9b1"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"{", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{
+      RowBox[{
+       RowBox[{"ListPlot", "[", 
+        RowBox[{
+         RowBox[{"#", "[", 
+          RowBox[{"[", 
+           RowBox[{";;", ",", "2"}], "]"}], "]"}], ",", 
+         RowBox[{"Joined", "->", "True"}], ",", 
+         RowBox[{"Frame", "->", "True"}], ",", 
+         RowBox[{"FrameLabel", "->", 
+          RowBox[{"{", 
+           RowBox[{
+            RowBox[{"#", "[", 
+             RowBox[{"[", 
+              RowBox[{"1", ",", "1", ",", "1"}], "]"}], "]"}], ",", 
+            "\"\<\!\(\*SubscriptBox[\(v\), \(2\)]\){k}\>\""}], "}"}]}], ",", 
+         RowBox[{"ImageSize", "->", "500"}], ",", 
+         RowBox[{"BaseStyle", "->", "15"}], ",", 
+         RowBox[{"FrameStyle", "->", "Black"}], ",", 
+         RowBox[{"PlotStyle", "->", 
+          RowBox[{"Table", "[", 
+           RowBox[{
+            RowBox[{
+             RowBox[{"ColorData", "[", "\"\<Rainbow\>\"", "]"}], "[", 
+             FractionBox["i", 
+              RowBox[{
+               RowBox[{"Length", "[", "#", "]"}], "-", "1"}]], "]"}], ",", 
+            RowBox[{"{", 
+             RowBox[{"i", ",", "0", ",", 
+              RowBox[{
+               RowBox[{"Length", "[", "#", "]"}], "-", "1"}]}], "}"}]}], 
+           "]"}]}], ",", 
+         RowBox[{"PlotRange", "->", 
+          RowBox[{"{", 
+           RowBox[{
+            RowBox[{"{", 
+             RowBox[{"0", ",", "100"}], "}"}], ",", 
+            RowBox[{"{", 
+             RowBox[{"0", ",", "0.12"}], "}"}]}], "}"}]}], ",", 
+         RowBox[{"PlotLegends", "->", 
+          RowBox[{"Placed", "[", 
+           RowBox[{
+            RowBox[{"#", "[", 
+             RowBox[{"[", 
+              RowBox[{";;", ",", "1", ",", "5"}], "]"}], "]"}], ",", 
+            RowBox[{"{", 
+             RowBox[{"0.4", ",", "0.3"}], "}"}]}], "]"}]}]}], "]"}], "&"}], 
+      "@", 
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"LoadDataSingleObservable", "[", 
+          RowBox[{
+           RowBox[{"#", "<>", "\"\</ALICETPC/centralitybinned\>\""}], ",", 
+           "bestlist", ",", 
+           RowBox[{"{", 
+            RowBox[{"0", ",", "100"}], "}"}]}], "]"}], "&"}], "/@", 
+        RowBox[{"{", 
+         RowBox[{
+         "\"\<v2chargedcumulantsbrak2\>\"", ",", 
+          "\"\<v2chargedcumulantsbrak4\>\"", ",", 
+          "\"\<v2chargedcumulantsbrak6\>\"", ",", 
+          "\"\<v2chargedcumulantsbrak8\>\"", ",", 
+          "\"\<v2chargedcumulantsbrak10\>\""}], "}"}]}], ")"}]}], ",", 
+     RowBox[{
+      RowBox[{
+       RowBox[{"ListPlot", "[", 
+        RowBox[{
+         RowBox[{"#", "[", 
+          RowBox[{"[", 
+           RowBox[{";;", ",", "2"}], "]"}], "]"}], ",", 
+         RowBox[{"Joined", "->", "True"}], ",", 
+         RowBox[{"Frame", "->", "True"}], ",", 
+         RowBox[{"FrameLabel", "->", 
+          RowBox[{"{", 
+           RowBox[{
+            RowBox[{"#", "[", 
+             RowBox[{"[", 
+              RowBox[{"1", ",", "1", ",", "1"}], "]"}], "]"}], ",", 
+            "\"\<\!\(\*SubscriptBox[\(v\), \(2\)]\){n}/\!\(\*SubscriptBox[\(v\
+\), \(2\)]\){m}\>\""}], "}"}]}], ",", 
+         RowBox[{"ImageSize", "->", "500"}], ",", 
+         RowBox[{"BaseStyle", "->", "15"}], ",", 
+         RowBox[{"FrameStyle", "->", "Black"}], ",", 
+         RowBox[{"PlotStyle", "->", 
+          RowBox[{"Table", "[", 
+           RowBox[{
+            RowBox[{
+             RowBox[{"ColorData", "[", "\"\<Rainbow\>\"", "]"}], "[", 
+             FractionBox["i", 
+              RowBox[{
+               RowBox[{"Length", "[", "#", "]"}], "-", "1"}]], "]"}], ",", 
+            RowBox[{"{", 
+             RowBox[{"i", ",", "0", ",", 
+              RowBox[{
+               RowBox[{"Length", "[", "#", "]"}], "-", "1"}]}], "}"}]}], 
+           "]"}]}], ",", 
+         RowBox[{"PlotRange", "->", 
+          RowBox[{"{", 
+           RowBox[{
+            RowBox[{"{", 
+             RowBox[{"0", ",", "80"}], "}"}], ",", 
+            RowBox[{"{", 
+             RowBox[{"0.6", ",", "1.1"}], "}"}]}], "}"}]}], ",", 
+         RowBox[{"PlotLegends", "->", 
+          RowBox[{"Placed", "[", 
+           RowBox[{
+            RowBox[{"#", "[", 
+             RowBox[{"[", 
+              RowBox[{";;", ",", "1", ",", "5"}], "]"}], "]"}], ",", 
+            RowBox[{"{", 
+             RowBox[{"0.4", ",", "0.3"}], "}"}]}], "]"}]}]}], "]"}], "&"}], 
+      "@", 
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"LoadDataSingleObservable", "[", 
+          RowBox[{
+           RowBox[{"#", "<>", "\"\</ALICETPC/centralitybinned\>\""}], ",", 
+           "bestlist", ",", 
+           RowBox[{"{", 
+            RowBox[{"0", ",", "100"}], "}"}]}], "]"}], "&"}], "/@", 
+        RowBox[{"{", 
+         RowBox[{
+         "\"\<v2chargedcumulantsbrak4overbrak2\>\"", ",", 
+          "\"\<v2chargedcumulantsbrak6overbrak4\>\"", ",", 
+          "\"\<v2chargedcumulantsbrak8overbrak4\>\"", ",", 
+          "\"\<v2chargedcumulantsbrak8overbrak6\>\""}], "}"}]}], ")"}]}]}], 
+    "}"}], "}"}], "//", "TableForm"}]], "Input",
+ CellChangeTimes->{{3.930895458780888*^9, 3.9308954921705313`*^9}, {
+  3.930895581741781*^9, 3.930895650388482*^9}, {3.9308956866353827`*^9, 
+  3.930895729569786*^9}, {3.930895775453868*^9, 3.9308960101650476`*^9}, {
+  3.935117807335701*^9, 
+  3.935117809147678*^9}},ExpressionUUID->"946c0e66-7bd1-40a8-99ae-\
+35d1c3d373d9"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"Partition", "[", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"Function", "[", 
+      RowBox[{"addition", ",", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"ListPlot", "[", 
+          RowBox[{
+           RowBox[{"#", "[", 
+            RowBox[{"[", "2", "]"}], "]"}], ",", 
+           RowBox[{"Joined", "->", "True"}], ",", 
+           RowBox[{"Frame", "->", "True"}], ",", 
+           RowBox[{"FrameLabel", "->", 
+            RowBox[{"#", "[", 
+             RowBox[{"[", 
+              RowBox[{"1", ",", 
+               RowBox[{"{", 
+                RowBox[{"1", ",", "5"}], "}"}]}], "]"}], "]"}]}], ",", 
+           RowBox[{"ImageSize", "->", "500"}], ",", 
+           RowBox[{"BaseStyle", "->", "15"}], ",", 
+           RowBox[{"FrameStyle", "->", "Black"}], ",", 
+           RowBox[{"PlotStyle", "->", 
+            RowBox[{
+             RowBox[{"ColorData", "[", "\"\<Rainbow\>\"", "]"}], "[", "0.2", 
+             "]"}]}]}], "]"}], "&"}], "@", 
+        RowBox[{"(", 
+         RowBox[{"LoadDataSingleObservable", "[", 
+          RowBox[{
+           RowBox[{
+           "\"\<v2chargedcumulants\>\"", "<>", "addition", "<>", 
+            "\"\</ALICETPC/centralitybinned\>\""}], ",", "bestlist", ",", 
+           RowBox[{"{", 
+            RowBox[{"0", ",", "100"}], "}"}]}], "]"}], ")"}]}]}], "]"}], "/@", 
+     RowBox[{"{", 
+      RowBox[{
+      "\"\<mean\>\"", ",", "\"\<sigma\>\"", ",", "\"\<gamma1\>\"", ",", 
+       "\"\<gamma2\>\""}], "}"}]}], ",", "2"}], "]"}], "//", 
+  "TableForm"}]], "Input",
+ CellChangeTimes->{{3.930896027112002*^9, 3.93089603103829*^9}, {
+  3.930896061627871*^9, 3.930896229214308*^9}},
+ CellLabel->"In[10]:=",ExpressionUUID->"d0b13f1a-2be6-4855-8ea3-ac8c3f783cdb"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{
+   RowBox[{"ListLogPlot", "[", 
+    RowBox[{
+     RowBox[{"#", "[", 
+      RowBox[{"[", 
+       RowBox[{";;", ",", "2"}], "]"}], "]"}], ",", 
+     RowBox[{"Joined", "->", "True"}], ",", 
+     RowBox[{"Frame", "->", "True"}], ",", 
+     RowBox[{"FrameLabel", "->", 
+      RowBox[{"#", "[", 
+       RowBox[{"[", 
+        RowBox[{"1", ",", "1", ",", 
+         RowBox[{"{", 
+          RowBox[{"3", ",", "5"}], "}"}]}], "]"}], "]"}]}], ",", 
+     RowBox[{"ImageSize", "->", "500"}], ",", 
+     RowBox[{"BaseStyle", "->", "15"}], ",", 
+     RowBox[{"FrameStyle", "->", "Black"}], ",", 
+     RowBox[{"PlotStyle", "->", 
+      RowBox[{"Table", "[", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"ColorData", "[", "\"\<Rainbow\>\"", "]"}], "[", 
+         FractionBox["i", 
+          RowBox[{
+           RowBox[{"Length", "[", "#", "]"}], "-", "1"}]], "]"}], ",", 
+        RowBox[{"{", 
+         RowBox[{"i", ",", "0", ",", 
+          RowBox[{
+           RowBox[{"Length", "[", "#", "]"}], "-", "1"}]}], "}"}]}], "]"}]}], 
+     ",", 
+     RowBox[{"PlotRange", "->", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"{", 
+         RowBox[{"0", ",", "4"}], "}"}], ",", 
+        RowBox[{"{", 
+         RowBox[{"0.01", ",", "1000"}], "}"}]}], "}"}]}], ",", 
+     RowBox[{"PlotLegends", "->", 
+      RowBox[{"Placed", "[", 
+       RowBox[{
+        RowBox[{"#", "[", 
+         RowBox[{"[", 
+          RowBox[{";;", ",", "1", ",", "6"}], "]"}], "]"}], ",", 
+        RowBox[{"{", 
+         RowBox[{"0.9", ",", "0.65"}], "}"}]}], "]"}]}]}], "]"}], "&"}], "@", 
+  
+  RowBox[{"(", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"LoadDataBinnedObservable", "[", 
+      RowBox[{
+       RowBox[{
+       "\"\<multiplicity\>\"", "<>", "#", "<>", 
+        "\"\<ptbinned/ALICETPC/centralitybinned\>\""}], ",", 
+       RowBox[{"{", 
+        RowBox[{"30", ",", "40"}], "}"}], ",", 
+       RowBox[{"{", 
+        RowBox[{"0", ",", "100"}], "}"}]}], "]"}], "&"}], "/@", 
+    RowBox[{"{", 
+     RowBox[{
+     "\"\<chargedpion\>\"", ",", "\"\<chargedkaon\>\"", ",", "\"\<proton\>\"",
+       ",", "\"\<lambda\>\"", ",", "\"\<chargedxi\>\"", ",", 
+      "\"\<omega\>\""}], "}"}]}], ")"}]}]], "Input",
+ CellChangeTimes->{{3.930896948542245*^9, 3.9308969699493523`*^9}, {
+  3.9308970268633347`*^9, 3.9308971806302557`*^9}, {3.930897241739962*^9, 
+  3.930897241951062*^9}},
+ CellLabel->"In[11]:=",ExpressionUUID->"91fb0635-41dc-484c-8808-79d05712eda8"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"{", 
+   RowBox[{
+    RowBox[{"Function", "[", 
+     RowBox[{"order", ",", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"ListPlot", "[", 
+         RowBox[{
+          RowBox[{"#", "[", 
+           RowBox[{"[", 
+            RowBox[{";;", ",", "2"}], "]"}], "]"}], ",", 
+          RowBox[{"Joined", "->", "True"}], ",", 
+          RowBox[{"Frame", "->", "True"}], ",", 
+          RowBox[{"FrameLabel", "->", 
+           RowBox[{"#", "[", 
+            RowBox[{"[", 
+             RowBox[{"1", ",", "1", ",", 
+              RowBox[{"{", 
+               RowBox[{"3", ",", "5"}], "}"}]}], "]"}], "]"}]}], ",", 
+          RowBox[{"ImageSize", "->", "500"}], ",", 
+          RowBox[{"BaseStyle", "->", "15"}], ",", 
+          RowBox[{"FrameStyle", "->", "Black"}], ",", 
+          RowBox[{"PlotStyle", "->", 
+           RowBox[{"Table", "[", 
+            RowBox[{
+             RowBox[{
+              RowBox[{"ColorData", "[", "\"\<Rainbow\>\"", "]"}], "[", 
+              FractionBox["i", 
+               RowBox[{
+                RowBox[{"Length", "[", "#", "]"}], "-", "1"}]], "]"}], ",", 
+             RowBox[{"{", 
+              RowBox[{"i", ",", "0", ",", 
+               RowBox[{
+                RowBox[{"Length", "[", "#", "]"}], "-", "1"}]}], "}"}]}], 
+            "]"}]}], ",", 
+          RowBox[{"PlotLegends", "->", 
+           RowBox[{"Placed", "[", 
+            RowBox[{
+             RowBox[{"#", "[", 
+              RowBox[{"[", 
+               RowBox[{";;", ",", "1", ",", "6"}], "]"}], "]"}], ",", 
+             RowBox[{"{", 
+              RowBox[{"0.1", ",", "0.7"}], "}"}]}], "]"}]}]}], "]"}], "&"}], 
+       "@", 
+       RowBox[{"(", 
+        RowBox[{
+         RowBox[{
+          RowBox[{"LoadDataBinnedObservable", "[", 
+           RowBox[{
+            RowBox[{
+            "\"\<v2\>\"", "<>", "#", "<>", "\"\<cumulantsptbinnedbrak\>\"", "<>",
+              "order", "<>", "\"\</ALICETPC/centralitybinned\>\""}], ",", 
+            RowBox[{"{", 
+             RowBox[{"30", ",", "40"}], "}"}], ",", 
+            RowBox[{"{", 
+             RowBox[{"0", ",", "100"}], "}"}]}], "]"}], "&"}], "/@", 
+         RowBox[{"{", 
+          RowBox[{
+          "\"\<chargedpion\>\"", ",", "\"\<chargedkaon\>\"", ",", 
+           "\"\<proton\>\"", ",", "\"\<lambda\>\"", ",", 
+           "\"\<chargedxi\>\""}], "}"}]}], ")"}]}]}], "]"}], "/@", 
+    RowBox[{"{", 
+     RowBox[{"\"\<2\>\"", ",", "\"\<4\>\""}], "}"}]}], "}"}], "//", 
+  "TableForm"}]], "Input",
+ CellChangeTimes->{{3.9308972558586817`*^9, 3.930897276052952*^9}, {
+  3.930897322358325*^9, 3.93089733839259*^9}, {3.930897394033246*^9, 
+  3.9308974021803627`*^9}, {3.930897456270094*^9, 3.930897485296255*^9}, {
+  3.9308975882535343`*^9, 3.9308975997010927`*^9}, {3.930897678277101*^9, 
+  3.930897793521617*^9}},
+ CellLabel->"In[12]:=",ExpressionUUID->"b0de2b33-d6c0-46c8-ab67-0d21bd0dc57d"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{
+   RowBox[{"ListPlot", "[", 
+    RowBox[{
+     RowBox[{"#", "[", 
+      RowBox[{"[", 
+       RowBox[{";;", ",", "2"}], "]"}], "]"}], ",", 
+     RowBox[{"Joined", "->", "True"}], ",", 
+     RowBox[{"Frame", "->", "True"}], ",", 
+     RowBox[{"FrameLabel", "->", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"#", "[", 
+         RowBox[{"[", 
+          RowBox[{"1", ",", "1", ",", "1"}], "]"}], "]"}], ",", 
+        "\"\<NSC(n,m)\>\""}], "}"}]}], ",", 
+     RowBox[{"ImageSize", "->", "500"}], ",", 
+     RowBox[{"BaseStyle", "->", "15"}], ",", 
+     RowBox[{"FrameStyle", "->", "Black"}], ",", 
+     RowBox[{"PlotStyle", "->", 
+      RowBox[{"Table", "[", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"ColorData", "[", "\"\<Rainbow\>\"", "]"}], "[", 
+         FractionBox["i", 
+          RowBox[{
+           RowBox[{"Length", "[", "#", "]"}], "-", "1"}]], "]"}], ",", 
+        RowBox[{"{", 
+         RowBox[{"i", ",", "0", ",", 
+          RowBox[{
+           RowBox[{"Length", "[", "#", "]"}], "-", "1"}]}], "}"}]}], "]"}]}], 
+     ",", 
+     RowBox[{"PlotRange", "->", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"{", 
+         RowBox[{"0", ",", "100"}], "}"}], ",", 
+        RowBox[{"{", 
+         RowBox[{
+          RowBox[{"-", "1"}], ",", "1"}], "}"}]}], "}"}]}], ",", 
+     RowBox[{"PlotLegends", "->", 
+      RowBox[{"Placed", "[", 
+       RowBox[{
+        RowBox[{"#", "[", 
+         RowBox[{"[", 
+          RowBox[{";;", ",", "1", ",", "5"}], "]"}], "]"}], ",", 
+        RowBox[{"{", 
+         RowBox[{"0.2", ",", "0.2"}], "}"}]}], "]"}]}]}], "]"}], "&"}], "@", 
+  RowBox[{"(", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"LoadDataSingleObservable", "[", 
+      RowBox[{
+       RowBox[{
+       "\"\<normalizedSC\>\"", "<>", "#", "<>", 
+        "\"\<charged/ALICETPC/centralitybinned\>\""}], ",", "bestlist", ",", 
+       RowBox[{"{", 
+        RowBox[{"0", ",", "100"}], "}"}]}], "]"}], "&"}], "/@", 
+    RowBox[{"{", 
+     RowBox[{"\"\<32\>\"", ",", "\"\<42\>\"", ",", "\"\<43\>\""}], "}"}]}], 
+   ")"}]}]], "Input",
+ CellChangeTimes->{{3.930900358868744*^9, 3.930900474597748*^9}, {
+  3.930900596079142*^9, 3.9309006249481*^9}, {3.930900669606072*^9, 
+  3.930900676344199*^9}, {3.930900713439412*^9, 3.930900738511015*^9}},
+ CellLabel->"In[13]:=",ExpressionUUID->"9dda0bb2-0ca0-48d8-9fb8-72b263524669"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{
+   RowBox[{"ListPlot", "[", 
+    RowBox[{
+     RowBox[{"#", "[", 
+      RowBox[{"[", "2", "]"}], "]"}], ",", 
+     RowBox[{"Joined", "->", "True"}], ",", 
+     RowBox[{"Frame", "->", "True"}], ",", 
+     RowBox[{"FrameLabel", "->", 
+      RowBox[{"#", "[", 
+       RowBox[{"[", 
+        RowBox[{"1", ",", 
+         RowBox[{"{", 
+          RowBox[{"1", ",", "5"}], "}"}]}], "]"}], "]"}]}], ",", 
+     RowBox[{"ImageSize", "->", "500"}], ",", 
+     RowBox[{"BaseStyle", "->", "15"}], ",", 
+     RowBox[{"FrameStyle", "->", "Black"}], ",", 
+     RowBox[{"PlotStyle", "->", 
+      RowBox[{
+       RowBox[{"ColorData", "[", "\"\<Rainbow\>\"", "]"}], "[", "0.2", 
+       "]"}]}], ",", 
+     RowBox[{"PlotRange", "->", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"{", 
+         RowBox[{"0", ",", "100"}], "}"}], ",", 
+        RowBox[{"{", 
+         RowBox[{
+          RowBox[{"-", "1"}], ",", "1"}], "}"}]}], "}"}]}]}], "]"}], "&"}], 
+  "@", 
+  RowBox[{"LoadDataSingleObservable", "[", 
+   RowBox[{
+   "\"\<normalizedSC432charged/ALICETPC/centralitybinned\>\"", ",", 
+    "bestlist", ",", 
+    RowBox[{"{", 
+     RowBox[{"0", ",", "100"}], "}"}]}], "]"}]}]], "Input",
+ CellChangeTimes->{{3.930900764779416*^9, 3.9309008931140833`*^9}},
+ CellLabel->"In[14]:=",ExpressionUUID->"7074a585-0f8d-4192-8af8-3b22652083da"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"Partition", "[", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"Function", "[", 
+      RowBox[{"addition", ",", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"ListPlot", "[", 
+          RowBox[{
+           RowBox[{"#", "[", 
+            RowBox[{"[", "2", "]"}], "]"}], ",", 
+           RowBox[{"Joined", "->", "True"}], ",", 
+           RowBox[{"Frame", "->", "True"}], ",", 
+           RowBox[{"FrameLabel", "->", 
+            RowBox[{"#", "[", 
+             RowBox[{"[", 
+              RowBox[{"1", ",", 
+               RowBox[{"{", 
+                RowBox[{"1", ",", "5"}], "}"}]}], "]"}], "]"}]}], ",", 
+           RowBox[{"ImageSize", "->", "500"}], ",", 
+           RowBox[{"BaseStyle", "->", "15"}], ",", 
+           RowBox[{"FrameStyle", "->", "Black"}], ",", 
+           RowBox[{"PlotStyle", "->", 
+            RowBox[{
+             RowBox[{"ColorData", "[", "\"\<Rainbow\>\"", "]"}], "[", "0.2", 
+             "]"}]}]}], "]"}], "&"}], "@", 
+        RowBox[{"(", 
+         RowBox[{"LoadDataSingleObservable", "[", 
+          RowBox[{
+           RowBox[{
+           "\"\<nonlinearv\>\"", "<>", "addition", "<>", 
+            "\"\<chargedchi/ALICETPC/centralitybinned\>\""}], ",", "bestlist",
+            ",", 
+           RowBox[{"{", 
+            RowBox[{"0", ",", "100"}], "}"}]}], "]"}], ")"}]}]}], "]"}], "/@", 
+     RowBox[{"{", 
+      RowBox[{
+      "\"\<422\>\"", ",", "\"\<532\>\"", ",", "\"\<6222\>\"", ",", 
+       "\"\<633\>\""}], "}"}]}], ",", "2"}], "]"}], "//", 
+  "TableForm"}]], "Input",
+ CellChangeTimes->{{3.930900940733738*^9, 3.9309009638133507`*^9}, {
+  3.930901008592349*^9, 3.930901022616248*^9}, {3.930901054179678*^9, 
+  3.930901055739112*^9}, {3.9309010924622183`*^9, 3.930901105792818*^9}, {
+  3.930902107092436*^9, 3.930902191300935*^9}},
+ CellLabel->"In[15]:=",ExpressionUUID->"a12aacfb-1099-4db7-a2c7-6bb3fb6b62fb"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"{", 
+   RowBox[{
+    RowBox[{"Function", "[", 
+     RowBox[{"order", ",", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"Show", "[", 
+         RowBox[{
+          RowBox[{"ListPlot", "[", 
+           RowBox[{
+            RowBox[{"#", "[", 
+             RowBox[{"[", "2", "]"}], "]"}], ",", 
+            RowBox[{"Joined", "->", "True"}], ",", 
+            RowBox[{"Frame", "->", "True"}], ",", 
+            RowBox[{"FrameLabel", "->", 
+             RowBox[{"#", "[", 
+              RowBox[{"[", 
+               RowBox[{"1", ",", 
+                RowBox[{"{", 
+                 RowBox[{"1", ",", "5"}], "}"}]}], "]"}], "]"}]}], ",", 
+            RowBox[{"ImageSize", "->", "500"}], ",", 
+            RowBox[{"BaseStyle", "->", "15"}], ",", 
+            RowBox[{"FrameStyle", "->", "Black"}], ",", 
+            RowBox[{"PlotStyle", "->", 
+             RowBox[{
+              RowBox[{"ColorData", "[", "\"\<Rainbow\>\"", "]"}], "[", "0.2", 
+              "]"}]}], ",", 
+            RowBox[{"PlotRange", "->", 
+             RowBox[{"{", 
+              RowBox[{
+               RowBox[{"{", 
+                RowBox[{"0", ",", "100"}], "}"}], ",", 
+               RowBox[{"{", 
+                RowBox[{
+                 RowBox[{"-", "1"}], ",", "1"}], "}"}]}], "}"}]}]}], "]"}], 
+          ",", 
+          RowBox[{"Graphics", "[", 
+           RowBox[{"Text", "[", 
+            RowBox[{
+             RowBox[{"#", "[", 
+              RowBox[{"[", 
+               RowBox[{"1", ",", "7"}], "]"}], "]"}], ",", 
+             RowBox[{"{", 
+              RowBox[{"30", ",", 
+               RowBox[{"-", "0.7"}]}], "}"}]}], "]"}], "]"}], ",", 
+          RowBox[{"Graphics", "[", 
+           RowBox[{"Text", "[", 
+            RowBox[{
+             RowBox[{"#", "[", 
+              RowBox[{"[", 
+               RowBox[{"1", ",", "8"}], "]"}], "]"}], ",", 
+             RowBox[{"{", 
+              RowBox[{"30", ",", 
+               RowBox[{"-", "0.85"}]}], "}"}]}], "]"}], "]"}]}], "]"}], "&"}],
+        "@", 
+       RowBox[{"(", 
+        RowBox[{"LoadDataSingleObservable", "[", 
+         RowBox[{
+          RowBox[{
+          "\"\<meanptv\>\"", "<>", "order", "<>", 
+           "\"\<correlationscharged1subeventsamecovweights/ATLASMAC/\
+centralitybinned\>\""}], ",", "bestlist", ",", 
+          RowBox[{"{", 
+           RowBox[{"0", ",", "100"}], "}"}]}], "]"}], ")"}]}]}], "]"}], "/@", 
+    
+    RowBox[{"{", 
+     RowBox[{"\"\<2\>\"", ",", "\"\<3\>\""}], "}"}]}], "}"}], "//", 
+  "TableForm"}]], "Input",
+ CellChangeTimes->{{3.9309022220595617`*^9, 3.930902442294468*^9}},
+ CellLabel->"In[16]:=",ExpressionUUID->"4502a5e6-875b-4726-99a3-d68e6a5b04a9"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"Partition", "[", 
+   RowBox[{
+    RowBox[{
+     RowBox[{
+      RowBox[{"ListPlot", "[", 
+       RowBox[{
+        RowBox[{"#", "[", 
+         RowBox[{"[", 
+          RowBox[{";;", ",", "2"}], "]"}], "]"}], ",", 
+        RowBox[{"Joined", "->", "True"}], ",", 
+        RowBox[{"Frame", "->", "True"}], ",", 
+        RowBox[{"FrameLabel", "->", 
+         RowBox[{"{", 
+          RowBox[{
+           RowBox[{"#", "[", 
+            RowBox[{"[", 
+             RowBox[{"1", ",", "1", ",", "1"}], "]"}], "]"}], ",", 
+           "\"\<\>\""}], "}"}]}], ",", 
+        RowBox[{"ImageSize", "->", "500"}], ",", 
+        RowBox[{"BaseStyle", "->", "15"}], ",", 
+        RowBox[{"FrameStyle", "->", "Black"}], ",", 
+        RowBox[{"PlotStyle", "->", 
+         RowBox[{"Table", "[", 
+          RowBox[{
+           RowBox[{
+            RowBox[{"ColorData", "[", "\"\<Rainbow\>\"", "]"}], "[", 
+            RowBox[{"0.2", "+", 
+             RowBox[{"0.6", 
+              FractionBox["i", 
+               RowBox[{
+                RowBox[{"Length", "[", "#", "]"}], "-", "1"}]]}]}], "]"}], 
+           ",", 
+           RowBox[{"{", 
+            RowBox[{"i", ",", "0", ",", 
+             RowBox[{
+              RowBox[{"Length", "[", "#", "]"}], "-", "1"}]}], "}"}]}], 
+          "]"}]}], ",", 
+        RowBox[{"PlotRange", "->", 
+         RowBox[{"{", 
+          RowBox[{
+           RowBox[{"{", 
+            RowBox[{"0", ",", "80"}], "}"}], ",", 
+           RowBox[{"{", 
+            RowBox[{
+             RowBox[{"-", "1"}], ",", "1"}], "}"}]}], "}"}]}], ",", 
+        RowBox[{"PlotLegends", "->", 
+         RowBox[{"Placed", "[", 
+          RowBox[{
+           RowBox[{"#", "[", 
+            RowBox[{"[", 
+             RowBox[{";;", ",", "1", ",", "5"}], "]"}], "]"}], ",", 
+           RowBox[{"{", 
+            RowBox[{"0.7", ",", "0.2"}], "}"}]}], "]"}]}]}], "]"}], "&"}], "/@", 
+     RowBox[{"(", 
+      RowBox[{"Partition", "[", 
+       RowBox[{
+        RowBox[{
+         RowBox[{
+          RowBox[{"LoadDataSingleObservable", "[", 
+           RowBox[{
+            RowBox[{"#", "<>", "\"\</ALICETPC/centralitybinned\>\""}], ",", 
+            "bestlist", ",", 
+            RowBox[{"{", 
+             RowBox[{"0", ",", "100"}], "}"}]}], "]"}], "&"}], "/@", 
+         RowBox[{"Select", "[", 
+          RowBox[{"allobservables", ",", 
+           RowBox[{
+            RowBox[{"StringMatchQ", "[", 
+             RowBox[{"#", ",", "\"\</eventplanecorrelations*chargedSP\>\""}], 
+             "]"}], "&"}]}], "]"}]}], ",", "3"}], "]"}], ")"}]}], ",", "2"}], 
+   "]"}], "//", "TableForm"}]], "Input",
+ CellChangeTimes->{{3.930902495652028*^9, 3.93090258815725*^9}, 
+   3.930902702835437*^9, {3.9309027577251167`*^9, 3.9309029306653748`*^9}, {
+   3.9309029681657124`*^9, 3.930903087766296*^9}, {3.931947111211851*^9, 
+   3.931947115383389*^9}, 
+   3.9512115389358177`*^9},ExpressionUUID->"b9488b10-10fe-410f-92e7-\
+868faa84f618"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"Partition", "[", 
+   RowBox[{
+    RowBox[{
+     RowBox[{
+      RowBox[{"ListPlot", "[", 
+       RowBox[{
+        RowBox[{"#", "[", 
+         RowBox[{"[", "2", "]"}], "]"}], ",", 
+        RowBox[{"Joined", "->", "True"}], ",", 
+        RowBox[{"Frame", "->", "True"}], ",", 
+        RowBox[{"FrameLabel", "->", 
+         RowBox[{"#", "[", 
+          RowBox[{"[", 
+           RowBox[{"1", ",", 
+            RowBox[{"{", 
+             RowBox[{"1", ",", "5"}], "}"}]}], "]"}], "]"}]}], ",", 
+        RowBox[{"ImageSize", "->", "400"}], ",", 
+        RowBox[{"BaseStyle", "->", "15"}], ",", 
+        RowBox[{"FrameStyle", "->", "Black"}], ",", 
+        RowBox[{"PlotStyle", "->", 
+         RowBox[{
+          RowBox[{"ColorData", "[", "\"\<Rainbow\>\"", "]"}], "[", "0.2", 
+          "]"}]}]}], "]"}], "&"}], "/@", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"LoadDataSingleObservable", "[", 
+         RowBox[{
+          RowBox[{
+          "\"\<lambdaspinaverage\>\"", "<>", "#", "<>", 
+           "\"\</ALICETPC/centralitybinned\>\""}], ",", "bestlist", ",", 
+          RowBox[{"{", 
+           RowBox[{"0", ",", "100"}], "}"}]}], "]"}], "&"}], "/@", 
+       RowBox[{"{", 
+        RowBox[{
+        "\"\<x\>\"", ",", "\"\<y\>\"", ",", "\"\<z\>\"", ",", 
+         "\"\<xstandarddeviation\>\"", ",", "\"\<ystandarddeviation\>\"", 
+         ",", "\"\<zstandarddeviation\>\""}], "}"}]}], ")"}]}], ",", "3"}], 
+   "]"}], "//", "TableForm"}]], "Input",
+ CellChangeTimes->{{3.9372046150484877`*^9, 3.937204640648547*^9}, {
+  3.937204838649517*^9, 3.937204844822258*^9}, {3.9372049327763443`*^9, 
+  3.937204939562496*^9}, {3.9372049850509357`*^9, 3.937204995946219*^9}, {
+  3.937206712184259*^9, 3.937206712938548*^9}, {3.937207141691408*^9, 
+  3.937207170430276*^9}, {3.9372100900521517`*^9, 3.937210193517827*^9}, {
+  3.937210245810725*^9, 3.937210254838135*^9}, {3.937210409345436*^9, 
+  3.93721042330194*^9}},
+ CellLabel->"In[25]:=",ExpressionUUID->"94e9328d-aa39-4b49-8d9b-8a0a9b39a5a2"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"{", 
+   RowBox[{
+    RowBox[{"{", 
+     RowBox[{
+      RowBox[{
+       RowBox[{
+        RowBox[{"ListPlot", "[", 
+         RowBox[{
+          RowBox[{"#", "[", 
+           RowBox[{"[", 
+            RowBox[{";;", ",", "2"}], "]"}], "]"}], ",", 
+          RowBox[{"Joined", "->", "True"}], ",", 
+          RowBox[{"Frame", "->", "True"}], ",", 
+          RowBox[{"FrameLabel", "->", 
+           RowBox[{"{", 
+            RowBox[{
+             RowBox[{"#", "[", 
+              RowBox[{"[", 
+               RowBox[{"1", ",", "1", ",", "1"}], "]"}], "]"}], ",", 
+             "\"\<\>\""}], "}"}]}], ",", 
+          RowBox[{"ImageSize", "->", "400"}], ",", 
+          RowBox[{"BaseStyle", "->", "15"}], ",", 
+          RowBox[{"FrameStyle", "->", "Black"}], ",", 
+          RowBox[{"PlotStyle", "->", 
+           RowBox[{"Table", "[", 
+            RowBox[{
+             RowBox[{
+              RowBox[{"ColorData", "[", "\"\<Rainbow\>\"", "]"}], "[", 
+              RowBox[{"0.2", "+", 
+               RowBox[{"0.8", 
+                FractionBox["i", 
+                 RowBox[{
+                  RowBox[{"Length", "[", "#", "]"}], "-", "1"}]]}]}], "]"}], 
+             ",", 
+             RowBox[{"{", 
+              RowBox[{"i", ",", "0", ",", 
+               RowBox[{
+                RowBox[{"Length", "[", "#", "]"}], "-", "1"}]}], "}"}]}], 
+            "]"}]}], ",", 
+          RowBox[{"PlotLegends", "->", 
+           RowBox[{"Placed", "[", 
+            RowBox[{
+             RowBox[{"#", "[", 
+              RowBox[{"[", 
+               RowBox[{";;", ",", "1", ",", "5"}], "]"}], "]"}], ",", 
+             RowBox[{"{", 
+              RowBox[{"0.8", ",", "0.7"}], "}"}]}], "]"}]}]}], "]"}], "&"}], 
+       "@", 
+       RowBox[{"(", 
+        RowBox[{
+         RowBox[{
+          RowBox[{"LoadDataSingleObservable", "[", 
+           RowBox[{
+            RowBox[{"#", "<>", "\"\</ALICETPC/centralitybinned\>\""}], ",", 
+            "bestlist", ",", 
+            RowBox[{"{", 
+             RowBox[{"0", ",", "100"}], "}"}]}], "]"}], "&"}], "/@", 
+         RowBox[{"{", 
+          RowBox[{
+          "\"\<numpart\>\"", ",", "\"\<numpartproton\>\"", ",", 
+           "\"\<numpartneutron\>\""}], "}"}]}], ")"}]}], ",", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"ListPlot", "[", 
+         RowBox[{
+          RowBox[{"#", "[", 
+           RowBox[{"[", 
+            RowBox[{";;", ",", "2"}], "]"}], "]"}], ",", 
+          RowBox[{"Joined", "->", "True"}], ",", 
+          RowBox[{"Frame", "->", "True"}], ",", 
+          RowBox[{"FrameLabel", "->", 
+           RowBox[{"{", 
+            RowBox[{
+             RowBox[{"#", "[", 
+              RowBox[{"[", 
+               RowBox[{"1", ",", "1", ",", "1"}], "]"}], "]"}], ",", 
+             "\"\<\>\""}], "}"}]}], ",", 
+          RowBox[{"ImageSize", "->", "400"}], ",", 
+          RowBox[{"BaseStyle", "->", "15"}], ",", 
+          RowBox[{"FrameStyle", "->", "Black"}], ",", 
+          RowBox[{"PlotStyle", "->", 
+           RowBox[{"Table", "[", 
+            RowBox[{
+             RowBox[{
+              RowBox[{"ColorData", "[", "\"\<Rainbow\>\"", "]"}], "[", 
+              RowBox[{"0.2", "+", 
+               RowBox[{"0.8", 
+                FractionBox["i", 
+                 RowBox[{
+                  RowBox[{"Length", "[", "#", "]"}], "-", "1"}]]}]}], "]"}], 
+             ",", 
+             RowBox[{"{", 
+              RowBox[{"i", ",", "0", ",", 
+               RowBox[{
+                RowBox[{"Length", "[", "#", "]"}], "-", "1"}]}], "}"}]}], 
+            "]"}]}], ",", 
+          RowBox[{"PlotLegends", "->", 
+           RowBox[{"Placed", "[", 
+            RowBox[{
+             RowBox[{"#", "[", 
+              RowBox[{"[", 
+               RowBox[{";;", ",", "1", ",", "5"}], "]"}], "]"}], ",", 
+             RowBox[{"{", 
+              RowBox[{"0.8", ",", "0.7"}], "}"}]}], "]"}]}]}], "]"}], "&"}], 
+       "@", 
+       RowBox[{"(", 
+        RowBox[{
+         RowBox[{
+          RowBox[{"LoadDataSingleObservable", "[", 
+           RowBox[{
+            RowBox[{"#", "<>", "\"\</ALICETPC/centralitybinned\>\""}], ",", 
+            "bestlist", ",", 
+            RowBox[{"{", 
+             RowBox[{"0", ",", "100"}], "}"}]}], "]"}], "&"}], "/@", 
+         RowBox[{"{", 
+          RowBox[{
+          "\"\<numpartstandarddeviation\>\"", ",", 
+           "\"\<numpartprotonstandarddeviation\>\"", ",", 
+           "\"\<numpartneutronstandarddeviation\>\""}], "}"}]}], ")"}]}], ",", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"ListPlot", "[", 
+         RowBox[{
+          RowBox[{"#", "[", 
+           RowBox[{"[", 
+            RowBox[{";;", ",", "2"}], "]"}], "]"}], ",", 
+          RowBox[{"Joined", "->", "True"}], ",", 
+          RowBox[{"Frame", "->", "True"}], ",", 
+          RowBox[{"FrameLabel", "->", 
+           RowBox[{"{", 
+            RowBox[{
+             RowBox[{"#", "[", 
+              RowBox[{"[", 
+               RowBox[{"1", ",", "1", ",", "1"}], "]"}], "]"}], ",", 
+             "\"\<\>\""}], "}"}]}], ",", 
+          RowBox[{"ImageSize", "->", "400"}], ",", 
+          RowBox[{"BaseStyle", "->", "15"}], ",", 
+          RowBox[{"FrameStyle", "->", "Black"}], ",", 
+          RowBox[{"PlotStyle", "->", 
+           RowBox[{"Table", "[", 
+            RowBox[{
+             RowBox[{
+              RowBox[{"ColorData", "[", "\"\<Rainbow\>\"", "]"}], "[", 
+              RowBox[{"0.2", "+", 
+               RowBox[{"0.8", 
+                FractionBox["i", 
+                 RowBox[{
+                  RowBox[{"Length", "[", "#", "]"}], "-", "1"}]]}]}], "]"}], 
+             ",", 
+             RowBox[{"{", 
+              RowBox[{"i", ",", "0", ",", 
+               RowBox[{
+                RowBox[{"Length", "[", "#", "]"}], "-", "1"}]}], "}"}]}], 
+            "]"}]}], ",", 
+          RowBox[{"PlotLegends", "->", 
+           RowBox[{"Placed", "[", 
+            RowBox[{
+             RowBox[{"#", "[", 
+              RowBox[{"[", 
+               RowBox[{";;", ",", "1", ",", "5"}], "]"}], "]"}], ",", 
+             RowBox[{"{", 
+              RowBox[{"0.2", ",", "0.7"}], "}"}]}], "]"}]}]}], "]"}], "&"}], 
+       "@", 
+       RowBox[{"(", 
+        RowBox[{
+         RowBox[{
+          RowBox[{"LoadDataSingleObservable", "[", 
+           RowBox[{
+            RowBox[{"#", "<>", "\"\</ALICETPC/centralitybinned\>\""}], ",", 
+            "bestlist", ",", 
+            RowBox[{"{", 
+             RowBox[{"0", ",", "100"}], "}"}]}], "]"}], "&"}], "/@", 
+         RowBox[{"{", 
+          RowBox[{
+          "\"\<numpartstandarddeviationovermean\>\"", ",", 
+           "\"\<numpartprotonstandarddeviationovermean\>\"", ",", 
+           "\"\<numpartneutronstandarddeviationovermean\>\""}], "}"}]}], 
+        ")"}]}]}], "}"}], ",", 
+    RowBox[{"{", 
+     RowBox[{
+      RowBox[{
+       RowBox[{
+        RowBox[{"ListPlot", "[", 
+         RowBox[{
+          RowBox[{"#", "[", 
+           RowBox[{"[", 
+            RowBox[{";;", ",", "2"}], "]"}], "]"}], ",", 
+          RowBox[{"Joined", "->", "True"}], ",", 
+          RowBox[{"Frame", "->", "True"}], ",", 
+          RowBox[{"FrameLabel", "->", 
+           RowBox[{"{", 
+            RowBox[{
+             RowBox[{"#", "[", 
+              RowBox[{"[", 
+               RowBox[{"1", ",", "1", ",", "1"}], "]"}], "]"}], ",", 
+             "\"\<\>\""}], "}"}]}], ",", 
+          RowBox[{"ImageSize", "->", "400"}], ",", 
+          RowBox[{"BaseStyle", "->", "15"}], ",", 
+          RowBox[{"FrameStyle", "->", "Black"}], ",", 
+          RowBox[{"PlotStyle", "->", 
+           RowBox[{"Table", "[", 
+            RowBox[{
+             RowBox[{
+              RowBox[{"ColorData", "[", "\"\<Rainbow\>\"", "]"}], "[", 
+              RowBox[{"0.2", "+", 
+               RowBox[{"0.8", 
+                FractionBox["i", 
+                 RowBox[{
+                  RowBox[{"Length", "[", "#", "]"}], "-", "1"}]]}]}], "]"}], 
+             ",", 
+             RowBox[{"{", 
+              RowBox[{"i", ",", "0", ",", 
+               RowBox[{
+                RowBox[{"Length", "[", "#", "]"}], "-", "1"}]}], "}"}]}], 
+            "]"}]}], ",", 
+          RowBox[{"PlotRange", "->", 
+           RowBox[{"{", 
+            RowBox[{"Automatic", ",", 
+             RowBox[{"{", 
+              RowBox[{
+               RowBox[{"-", "1"}], ",", "1"}], "}"}]}], "}"}]}], ",", 
+          RowBox[{"PlotLegends", "->", 
+           RowBox[{"Placed", "[", 
+            RowBox[{
+             RowBox[{"#", "[", 
+              RowBox[{"[", 
+               RowBox[{";;", ",", "1", ",", "5"}], "]"}], "]"}], ",", 
+             RowBox[{"{", 
+              RowBox[{"0.25", ",", "0.25"}], "}"}]}], "]"}]}]}], "]"}], "&"}],
+        "@", 
+       RowBox[{"(", 
+        RowBox[{
+         RowBox[{
+          RowBox[{"LoadDataSingleObservable", "[", 
+           RowBox[{
+            RowBox[{"#", "<>", "\"\</ALICETPC/centralitybinned\>\""}], ",", 
+            "bestlist", ",", 
+            RowBox[{"{", 
+             RowBox[{"0", ",", "100"}], "}"}]}], "]"}], "&"}], "/@", 
+         RowBox[{"{", 
+          RowBox[{
+          "\"\<numpartprotonneutroncorrelation\>\"", ",", 
+           "\"\<numpartprotonneutroncorrelationsameside\>\"", ",", 
+           "\"\<numpartprotonneutroncorrelationoppositeside\>\""}], "}"}]}], 
+        ")"}]}], ",", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"ListPlot", "[", 
+         RowBox[{
+          RowBox[{"#", "[", 
+           RowBox[{"[", 
+            RowBox[{";;", ",", "2"}], "]"}], "]"}], ",", 
+          RowBox[{"Joined", "->", "True"}], ",", 
+          RowBox[{"Frame", "->", "True"}], ",", 
+          RowBox[{"FrameLabel", "->", 
+           RowBox[{"#", "[", 
+            RowBox[{"[", 
+             RowBox[{"1", ",", "1", ",", 
+              RowBox[{"{", 
+               RowBox[{"1", ",", "5"}], "}"}]}], "]"}], "]"}]}], ",", 
+          RowBox[{"ImageSize", "->", "400"}], ",", 
+          RowBox[{"BaseStyle", "->", "15"}], ",", 
+          RowBox[{"FrameStyle", "->", "Black"}], ",", 
+          RowBox[{"PlotStyle", "->", 
+           RowBox[{
+            RowBox[{"ColorData", "[", "\"\<Rainbow\>\"", "]"}], "[", "0.2", 
+            "]"}]}], ",", 
+          RowBox[{"PlotRange", "->", 
+           RowBox[{"{", 
+            RowBox[{"Automatic", ",", 
+             RowBox[{"{", 
+              RowBox[{
+               RowBox[{"-", "1"}], ",", "1"}], "}"}]}], "}"}]}]}], "]"}], 
+        "&"}], "@", 
+       RowBox[{"(", 
+        RowBox[{
+         RowBox[{
+          RowBox[{"LoadDataSingleObservable", "[", 
+           RowBox[{
+            RowBox[{"#", "<>", "\"\</ALICETPC/centralitybinned\>\""}], ",", 
+            "bestlist", ",", 
+            RowBox[{"{", 
+             RowBox[{"0", ",", "100"}], "}"}]}], "]"}], "&"}], "/@", 
+         RowBox[{
+         "{", "\"\<numpartprotonneutroncorrelationsamesideminusoppositeside\>\
+\"", "}"}]}], ")"}]}], ",", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"ListPlot", "[", 
+         RowBox[{
+          RowBox[{"#", "[", 
+           RowBox[{"[", 
+            RowBox[{";;", ",", "2"}], "]"}], "]"}], ",", 
+          RowBox[{"Joined", "->", "True"}], ",", 
+          RowBox[{"Frame", "->", "True"}], ",", 
+          RowBox[{"FrameLabel", "->", 
+           RowBox[{"{", 
+            RowBox[{
+             RowBox[{"#", "[", 
+              RowBox[{"[", 
+               RowBox[{"1", ",", "1", ",", "1"}], "]"}], "]"}], ",", 
+             "\"\<\>\""}], "}"}]}], ",", 
+          RowBox[{"ImageSize", "->", "400"}], ",", 
+          RowBox[{"BaseStyle", "->", "15"}], ",", 
+          RowBox[{"FrameStyle", "->", "Black"}], ",", 
+          RowBox[{"PlotStyle", "->", 
+           RowBox[{"Table", "[", 
+            RowBox[{
+             RowBox[{
+              RowBox[{"ColorData", "[", "\"\<Rainbow\>\"", "]"}], "[", 
+              RowBox[{"0.2", "+", 
+               RowBox[{"0.8", 
+                FractionBox["i", 
+                 RowBox[{
+                  RowBox[{"Length", "[", "#", "]"}], "-", "1"}]]}]}], "]"}], 
+             ",", 
+             RowBox[{"{", 
+              RowBox[{"i", ",", "0", ",", 
+               RowBox[{
+                RowBox[{"Length", "[", "#", "]"}], "-", "1"}]}], "}"}]}], 
+            "]"}]}], ",", 
+          RowBox[{"PlotRange", "->", 
+           RowBox[{"{", 
+            RowBox[{"Automatic", ",", 
+             RowBox[{"{", 
+              RowBox[{"0", ",", "1"}], "}"}]}], "}"}]}], ",", 
+          RowBox[{"PlotLegends", "->", 
+           RowBox[{"Placed", "[", 
+            RowBox[{
+             RowBox[{"#", "[", 
+              RowBox[{"[", 
+               RowBox[{";;", ",", "1", ",", "5"}], "]"}], "]"}], ",", 
+             RowBox[{"{", 
+              RowBox[{"0.2", ",", "0.8"}], "}"}]}], "]"}]}]}], "]"}], "&"}], 
+       "@", 
+       RowBox[{"(", 
+        RowBox[{
+         RowBox[{
+          RowBox[{"LoadDataSingleObservable", "[", 
+           RowBox[{
+            RowBox[{"#", "<>", "\"\</ALICETPC/centralitybinned\>\""}], ",", 
+            "bestlist", ",", 
+            RowBox[{"{", 
+             RowBox[{"0", ",", "100"}], "}"}]}], "]"}], "&"}], "/@", 
+         RowBox[{"{", 
+          RowBox[{
+          "\"\<numpartprotonfraction\>\"", ",", 
+           "\"\<numpartneutronfraction\>\""}], "}"}]}], ")"}]}]}], "}"}], ",", 
+    RowBox[{"{", 
+     RowBox[{
+      RowBox[{
+       RowBox[{
+        RowBox[{"ListPlot", "[", 
+         RowBox[{
+          RowBox[{"#", "[", 
+           RowBox[{"[", 
+            RowBox[{";;", ",", "2"}], "]"}], "]"}], ",", 
+          RowBox[{"Joined", "->", "True"}], ",", 
+          RowBox[{"Frame", "->", "True"}], ",", 
+          RowBox[{"FrameLabel", "->", 
+           RowBox[{"{", 
+            RowBox[{
+             RowBox[{"#", "[", 
+              RowBox[{"[", 
+               RowBox[{"1", ",", "1", ",", "1"}], "]"}], "]"}], ",", 
+             "\"\<\>\""}], "}"}]}], ",", 
+          RowBox[{"ImageSize", "->", "400"}], ",", 
+          RowBox[{"BaseStyle", "->", "15"}], ",", 
+          RowBox[{"FrameStyle", "->", "Black"}], ",", 
+          RowBox[{"PlotStyle", "->", 
+           RowBox[{"Table", "[", 
+            RowBox[{
+             RowBox[{
+              RowBox[{"ColorData", "[", "\"\<Rainbow\>\"", "]"}], "[", 
+              RowBox[{"0.2", "+", 
+               RowBox[{"0.8", 
+                FractionBox["i", 
+                 RowBox[{
+                  RowBox[{"Length", "[", "#", "]"}], "-", "1"}]]}]}], "]"}], 
+             ",", 
+             RowBox[{"{", 
+              RowBox[{"i", ",", "0", ",", 
+               RowBox[{
+                RowBox[{"Length", "[", "#", "]"}], "-", "1"}]}], "}"}]}], 
+            "]"}]}], ",", 
+          RowBox[{"PlotLegends", "->", 
+           RowBox[{"Placed", "[", 
+            RowBox[{
+             RowBox[{"#", "[", 
+              RowBox[{"[", 
+               RowBox[{";;", ",", "1", ",", "5"}], "]"}], "]"}], ",", 
+             RowBox[{"{", 
+              RowBox[{"0.25", ",", "0.25"}], "}"}]}], "]"}]}]}], "]"}], "&"}],
+        "@", 
+       RowBox[{"(", 
+        RowBox[{
+         RowBox[{
+          RowBox[{"LoadDataSingleObservable", "[", 
+           RowBox[{
+            RowBox[{"#", "<>", "\"\</ALICETPC/centralitybinned\>\""}], ",", 
+            "bestlist", ",", 
+            RowBox[{"{", 
+             RowBox[{"0", ",", "100"}], "}"}]}], "]"}], "&"}], "/@", 
+         RowBox[{"{", 
+          RowBox[{
+          "\"\<numpartprotonneutroncorrelationalt\>\"", ",", 
+           "\"\<numpartprotonneutroncorrelationaltsameside\>\"", ",", 
+           "\"\<numpartprotonneutroncorrelationaltoppositeside\>\""}], 
+          "}"}]}], ")"}]}], ",", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"ListPlot", "[", 
+         RowBox[{
+          RowBox[{"#", "[", 
+           RowBox[{"[", 
+            RowBox[{";;", ",", "2"}], "]"}], "]"}], ",", 
+          RowBox[{"Joined", "->", "True"}], ",", 
+          RowBox[{"Frame", "->", "True"}], ",", 
+          RowBox[{"FrameLabel", "->", 
+           RowBox[{"#", "[", 
+            RowBox[{"[", 
+             RowBox[{"1", ",", "1", ",", 
+              RowBox[{"{", 
+               RowBox[{"1", ",", "5"}], "}"}]}], "]"}], "]"}]}], ",", 
+          RowBox[{"ImageSize", "->", "400"}], ",", 
+          RowBox[{"BaseStyle", "->", "15"}], ",", 
+          RowBox[{"FrameStyle", "->", "Black"}], ",", 
+          RowBox[{"PlotStyle", "->", 
+           RowBox[{
+            RowBox[{"ColorData", "[", "\"\<Rainbow\>\"", "]"}], "[", "0.2", 
+            "]"}]}]}], "]"}], "&"}], "@", 
+       RowBox[{"(", 
+        RowBox[{
+         RowBox[{
+          RowBox[{"LoadDataSingleObservable", "[", 
+           RowBox[{
+            RowBox[{"#", "<>", "\"\</ALICETPC/centralitybinned\>\""}], ",", 
+            "bestlist", ",", 
+            RowBox[{"{", 
+             RowBox[{"0", ",", "100"}], "}"}]}], "]"}], "&"}], "/@", 
+         RowBox[{
+         "{", "\"\<\
+numpartprotonneutroncorrelationaltsamesideminusoppositeside\>\"", "}"}]}], 
+        ")"}]}]}], "}"}]}], "}"}], "//", "TableForm"}]], "Input",
+ CellChangeTimes->{{3.931922738199073*^9, 3.931922839495714*^9}, {
+  3.931922882488358*^9, 3.9319230335199842`*^9}, {3.931934353779055*^9, 
+  3.93193439179941*^9}, {3.931934431414915*^9, 3.931934488152557*^9}, {
+  3.9319345245115747`*^9, 3.931934574084022*^9}, {3.931934680088091*^9, 
+  3.931934808284693*^9}, {3.931934890315377*^9, 3.9319349839959917`*^9}, {
+  3.93193501404582*^9, 3.931935130552267*^9}},
+ CellLabel->"In[5]:=",ExpressionUUID->"accb972a-8904-4e20-a815-57bbdda6d155"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"{", 
+   RowBox[{
+    RowBox[{"{", 
+     RowBox[{
+      RowBox[{
+       RowBox[{
+        RowBox[{"ListPlot", "[", 
+         RowBox[{
+          RowBox[{"#", "[", 
+           RowBox[{"[", 
+            RowBox[{";;", ",", "2"}], "]"}], "]"}], ",", 
+          RowBox[{"Joined", "->", "True"}], ",", 
+          RowBox[{"Frame", "->", "True"}], ",", 
+          RowBox[{"FrameLabel", "->", 
+           RowBox[{"{", 
+            RowBox[{
+             RowBox[{"#", "[", 
+              RowBox[{"[", 
+               RowBox[{"1", ",", "1", ",", "1"}], "]"}], "]"}], ",", 
+             "\"\<\>\""}], "}"}]}], ",", 
+          RowBox[{"ImageSize", "->", "400"}], ",", 
+          RowBox[{"BaseStyle", "->", "15"}], ",", 
+          RowBox[{"FrameStyle", "->", "Black"}], ",", 
+          RowBox[{"PlotStyle", "->", 
+           RowBox[{"Table", "[", 
+            RowBox[{
+             RowBox[{
+              RowBox[{"ColorData", "[", "\"\<Rainbow\>\"", "]"}], "[", 
+              RowBox[{"0.2", "+", 
+               RowBox[{"0.8", 
+                FractionBox["i", 
+                 RowBox[{
+                  RowBox[{"Length", "[", "#", "]"}], "-", "1"}]]}]}], "]"}], 
+             ",", 
+             RowBox[{"{", 
+              RowBox[{"i", ",", "0", ",", 
+               RowBox[{
+                RowBox[{"Length", "[", "#", "]"}], "-", "1"}]}], "}"}]}], 
+            "]"}]}], ",", 
+          RowBox[{"PlotLegends", "->", 
+           RowBox[{"Placed", "[", 
+            RowBox[{
+             RowBox[{"#", "[", 
+              RowBox[{"[", 
+               RowBox[{";;", ",", "1", ",", "5"}], "]"}], "]"}], ",", 
+             RowBox[{"{", 
+              RowBox[{"0.8", ",", "0.5"}], "}"}]}], "]"}]}]}], "]"}], "&"}], 
+       "@", 
+       RowBox[{"(", 
+        RowBox[{
+         RowBox[{
+          RowBox[{"LoadDataSingleObservable", "[", 
+           RowBox[{
+            RowBox[{"#", "<>", "\"\</ALICETPC/centralitybinned\>\""}], ",", 
+            "bestlist", ",", 
+            RowBox[{"{", 
+             RowBox[{"0", ",", "100"}], "}"}]}], "]"}], "&"}], "/@", 
+         RowBox[{"{", 
+          RowBox[{
+          "\"\<numspec\>\"", ",", "\"\<numspecproton\>\"", ",", 
+           "\"\<numspecmixed\>\"", ",", "\"\<numspecneutron\>\""}], "}"}]}], 
+        ")"}]}], ",", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"ListPlot", "[", 
+         RowBox[{
+          RowBox[{"#", "[", 
+           RowBox[{"[", 
+            RowBox[{";;", ",", "2"}], "]"}], "]"}], ",", 
+          RowBox[{"Joined", "->", "True"}], ",", 
+          RowBox[{"Frame", "->", "True"}], ",", 
+          RowBox[{"FrameLabel", "->", 
+           RowBox[{"{", 
+            RowBox[{
+             RowBox[{"#", "[", 
+              RowBox[{"[", 
+               RowBox[{"1", ",", "1", ",", "1"}], "]"}], "]"}], ",", 
+             "\"\<\>\""}], "}"}]}], ",", 
+          RowBox[{"ImageSize", "->", "400"}], ",", 
+          RowBox[{"BaseStyle", "->", "15"}], ",", 
+          RowBox[{"FrameStyle", "->", "Black"}], ",", 
+          RowBox[{"PlotStyle", "->", 
+           RowBox[{"Table", "[", 
+            RowBox[{
+             RowBox[{
+              RowBox[{"ColorData", "[", "\"\<Rainbow\>\"", "]"}], "[", 
+              RowBox[{"0.2", "+", 
+               RowBox[{"0.8", 
+                FractionBox["i", 
+                 RowBox[{
+                  RowBox[{"Length", "[", "#", "]"}], "-", "1"}]]}]}], "]"}], 
+             ",", 
+             RowBox[{"{", 
+              RowBox[{"i", ",", "0", ",", 
+               RowBox[{
+                RowBox[{"Length", "[", "#", "]"}], "-", "1"}]}], "}"}]}], 
+            "]"}]}], ",", 
+          RowBox[{"PlotLegends", "->", 
+           RowBox[{"Placed", "[", 
+            RowBox[{
+             RowBox[{"#", "[", 
+              RowBox[{"[", 
+               RowBox[{";;", ",", "1", ",", "5"}], "]"}], "]"}], ",", 
+             RowBox[{"{", 
+              RowBox[{"0.8", ",", "0.7"}], "}"}]}], "]"}]}]}], "]"}], "&"}], 
+       "@", 
+       RowBox[{"(", 
+        RowBox[{
+         RowBox[{
+          RowBox[{"LoadDataSingleObservable", "[", 
+           RowBox[{
+            RowBox[{"#", "<>", "\"\</ALICETPC/centralitybinned\>\""}], ",", 
+            "bestlist", ",", 
+            RowBox[{"{", 
+             RowBox[{"0", ",", "100"}], "}"}]}], "]"}], "&"}], "/@", 
+         RowBox[{"{", 
+          RowBox[{
+          "\"\<numspecstandarddeviation\>\"", ",", 
+           "\"\<numspecprotonstandarddeviation\>\"", ",", 
+           "\"\<numspecmixedstandarddeviation\>\"", ",", 
+           "\"\<numspecneutronstandarddeviation\>\""}], "}"}]}], ")"}]}], ",", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"ListPlot", "[", 
+         RowBox[{
+          RowBox[{"#", "[", 
+           RowBox[{"[", 
+            RowBox[{";;", ",", "2"}], "]"}], "]"}], ",", 
+          RowBox[{"Joined", "->", "True"}], ",", 
+          RowBox[{"Frame", "->", "True"}], ",", 
+          RowBox[{"FrameLabel", "->", 
+           RowBox[{"{", 
+            RowBox[{
+             RowBox[{"#", "[", 
+              RowBox[{"[", 
+               RowBox[{"1", ",", "1", ",", "1"}], "]"}], "]"}], ",", 
+             "\"\<\>\""}], "}"}]}], ",", 
+          RowBox[{"ImageSize", "->", "400"}], ",", 
+          RowBox[{"BaseStyle", "->", "15"}], ",", 
+          RowBox[{"FrameStyle", "->", "Black"}], ",", 
+          RowBox[{"PlotStyle", "->", 
+           RowBox[{"Table", "[", 
+            RowBox[{
+             RowBox[{
+              RowBox[{"ColorData", "[", "\"\<Rainbow\>\"", "]"}], "[", 
+              RowBox[{"0.2", "+", 
+               RowBox[{"0.8", 
+                FractionBox["i", 
+                 RowBox[{
+                  RowBox[{"Length", "[", "#", "]"}], "-", "1"}]]}]}], "]"}], 
+             ",", 
+             RowBox[{"{", 
+              RowBox[{"i", ",", "0", ",", 
+               RowBox[{
+                RowBox[{"Length", "[", "#", "]"}], "-", "1"}]}], "}"}]}], 
+            "]"}]}], ",", 
+          RowBox[{"PlotLegends", "->", 
+           RowBox[{"Placed", "[", 
+            RowBox[{
+             RowBox[{"#", "[", 
+              RowBox[{"[", 
+               RowBox[{";;", ",", "1", ",", "5"}], "]"}], "]"}], ",", 
+             RowBox[{"{", 
+              RowBox[{"0.2", ",", "0.7"}], "}"}]}], "]"}]}]}], "]"}], "&"}], 
+       "@", 
+       RowBox[{"(", 
+        RowBox[{
+         RowBox[{
+          RowBox[{"LoadDataSingleObservable", "[", 
+           RowBox[{
+            RowBox[{"#", "<>", "\"\</ALICETPC/centralitybinned\>\""}], ",", 
+            "bestlist", ",", 
+            RowBox[{"{", 
+             RowBox[{"0", ",", "100"}], "}"}]}], "]"}], "&"}], "/@", 
+         RowBox[{"{", 
+          RowBox[{
+          "\"\<numspecstandarddeviationovermean\>\"", ",", 
+           "\"\<numspecprotonstandarddeviationovermean\>\"", ",", 
+           "\"\<numspecmixedstandarddeviationovermean\>\"", ",", 
+           "\"\<numspecneutronstandarddeviationovermean\>\""}], "}"}]}], 
+        ")"}]}]}], "}"}], ",", 
+    RowBox[{"{", 
+     RowBox[{
+      RowBox[{
+       RowBox[{
+        RowBox[{"ListPlot", "[", 
+         RowBox[{
+          RowBox[{"#", "[", 
+           RowBox[{"[", 
+            RowBox[{";;", ",", "2"}], "]"}], "]"}], ",", 
+          RowBox[{"Joined", "->", "True"}], ",", 
+          RowBox[{"Frame", "->", "True"}], ",", 
+          RowBox[{"FrameLabel", "->", 
+           RowBox[{"{", 
+            RowBox[{
+             RowBox[{"#", "[", 
+              RowBox[{"[", 
+               RowBox[{"1", ",", "1", ",", "1"}], "]"}], "]"}], ",", 
+             "\"\<\>\""}], "}"}]}], ",", 
+          RowBox[{"ImageSize", "->", "400"}], ",", 
+          RowBox[{"BaseStyle", "->", "15"}], ",", 
+          RowBox[{"FrameStyle", "->", "Black"}], ",", 
+          RowBox[{"PlotStyle", "->", 
+           RowBox[{"Table", "[", 
+            RowBox[{
+             RowBox[{
+              RowBox[{"ColorData", "[", "\"\<Rainbow\>\"", "]"}], "[", 
+              RowBox[{"0.2", "+", 
+               RowBox[{"0.8", 
+                FractionBox["i", 
+                 RowBox[{
+                  RowBox[{"Length", "[", "#", "]"}], "-", "1"}]]}]}], "]"}], 
+             ",", 
+             RowBox[{"{", 
+              RowBox[{"i", ",", "0", ",", 
+               RowBox[{
+                RowBox[{"Length", "[", "#", "]"}], "-", "1"}]}], "}"}]}], 
+            "]"}]}], ",", 
+          RowBox[{"PlotRange", "->", 
+           RowBox[{"{", 
+            RowBox[{"Automatic", ",", 
+             RowBox[{"{", 
+              RowBox[{
+               RowBox[{"-", "1"}], ",", "1"}], "}"}]}], "}"}]}], ",", 
+          RowBox[{"PlotLegends", "->", 
+           RowBox[{"Placed", "[", 
+            RowBox[{
+             RowBox[{"#", "[", 
+              RowBox[{"[", 
+               RowBox[{";;", ",", "1", ",", "5"}], "]"}], "]"}], ",", 
+             RowBox[{"{", 
+              RowBox[{"0.25", ",", "0.75"}], "}"}]}], "]"}]}]}], "]"}], "&"}],
+        "@", 
+       RowBox[{"(", 
+        RowBox[{
+         RowBox[{
+          RowBox[{"LoadDataSingleObservable", "[", 
+           RowBox[{
+            RowBox[{"#", "<>", "\"\</ALICETPC/centralitybinned\>\""}], ",", 
+            "bestlist", ",", 
+            RowBox[{"{", 
+             RowBox[{"0", ",", "100"}], "}"}]}], "]"}], "&"}], "/@", 
+         RowBox[{"{", 
+          RowBox[{
+          "\"\<numspecprotonneutroncorrelation\>\"", ",", 
+           "\"\<numspecprotonneutroncorrelationsameside\>\"", ",", 
+           "\"\<numspecprotonneutroncorrelationoppositeside\>\""}], "}"}]}], 
+        ")"}]}], ",", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"ListPlot", "[", 
+         RowBox[{
+          RowBox[{"#", "[", 
+           RowBox[{"[", 
+            RowBox[{";;", ",", "2"}], "]"}], "]"}], ",", 
+          RowBox[{"Joined", "->", "True"}], ",", 
+          RowBox[{"Frame", "->", "True"}], ",", 
+          RowBox[{"FrameLabel", "->", 
+           RowBox[{"#", "[", 
+            RowBox[{"[", 
+             RowBox[{"1", ",", "1", ",", 
+              RowBox[{"{", 
+               RowBox[{"1", ",", "5"}], "}"}]}], "]"}], "]"}]}], ",", 
+          RowBox[{"ImageSize", "->", "400"}], ",", 
+          RowBox[{"BaseStyle", "->", "15"}], ",", 
+          RowBox[{"FrameStyle", "->", "Black"}], ",", 
+          RowBox[{"PlotStyle", "->", 
+           RowBox[{
+            RowBox[{"ColorData", "[", "\"\<Rainbow\>\"", "]"}], "[", "0.2", 
+            "]"}]}], ",", 
+          RowBox[{"PlotRange", "->", 
+           RowBox[{"{", 
+            RowBox[{"Automatic", ",", 
+             RowBox[{"{", 
+              RowBox[{
+               RowBox[{"-", "1"}], ",", "1"}], "}"}]}], "}"}]}]}], "]"}], 
+        "&"}], "@", 
+       RowBox[{"(", 
+        RowBox[{
+         RowBox[{
+          RowBox[{"LoadDataSingleObservable", "[", 
+           RowBox[{
+            RowBox[{"#", "<>", "\"\</ALICETPC/centralitybinned\>\""}], ",", 
+            "bestlist", ",", 
+            RowBox[{"{", 
+             RowBox[{"0", ",", "100"}], "}"}]}], "]"}], "&"}], "/@", 
+         RowBox[{
+         "{", "\"\<numspecprotonneutroncorrelationsamesideminusoppositeside\>\
+\"", "}"}]}], ")"}]}], ",", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"ListPlot", "[", 
+         RowBox[{
+          RowBox[{"#", "[", 
+           RowBox[{"[", 
+            RowBox[{";;", ",", "2"}], "]"}], "]"}], ",", 
+          RowBox[{"Joined", "->", "True"}], ",", 
+          RowBox[{"Frame", "->", "True"}], ",", 
+          RowBox[{"FrameLabel", "->", 
+           RowBox[{"{", 
+            RowBox[{
+             RowBox[{"#", "[", 
+              RowBox[{"[", 
+               RowBox[{"1", ",", "1", ",", "1"}], "]"}], "]"}], ",", 
+             "\"\<\>\""}], "}"}]}], ",", 
+          RowBox[{"ImageSize", "->", "400"}], ",", 
+          RowBox[{"BaseStyle", "->", "15"}], ",", 
+          RowBox[{"FrameStyle", "->", "Black"}], ",", 
+          RowBox[{"PlotStyle", "->", 
+           RowBox[{"Table", "[", 
+            RowBox[{
+             RowBox[{
+              RowBox[{"ColorData", "[", "\"\<Rainbow\>\"", "]"}], "[", 
+              RowBox[{"0.2", "+", 
+               RowBox[{"0.8", 
+                FractionBox["i", 
+                 RowBox[{
+                  RowBox[{"Length", "[", "#", "]"}], "-", "1"}]]}]}], "]"}], 
+             ",", 
+             RowBox[{"{", 
+              RowBox[{"i", ",", "0", ",", 
+               RowBox[{
+                RowBox[{"Length", "[", "#", "]"}], "-", "1"}]}], "}"}]}], 
+            "]"}]}], ",", 
+          RowBox[{"PlotRange", "->", 
+           RowBox[{"{", 
+            RowBox[{"Automatic", ",", 
+             RowBox[{"{", 
+              RowBox[{"0", ",", "1"}], "}"}]}], "}"}]}], ",", 
+          RowBox[{"PlotLegends", "->", 
+           RowBox[{"Placed", "[", 
+            RowBox[{
+             RowBox[{"#", "[", 
+              RowBox[{"[", 
+               RowBox[{";;", ",", "1", ",", "5"}], "]"}], "]"}], ",", 
+             RowBox[{"{", 
+              RowBox[{"0.8", ",", "0.5"}], "}"}]}], "]"}]}]}], "]"}], "&"}], 
+       "@", 
+       RowBox[{"(", 
+        RowBox[{
+         RowBox[{
+          RowBox[{"LoadDataSingleObservable", "[", 
+           RowBox[{
+            RowBox[{"#", "<>", "\"\</ALICETPC/centralitybinned\>\""}], ",", 
+            "bestlist", ",", 
+            RowBox[{"{", 
+             RowBox[{"0", ",", "100"}], "}"}]}], "]"}], "&"}], "/@", 
+         RowBox[{"{", 
+          RowBox[{
+          "\"\<numspecprotonfraction\>\"", ",", 
+           "\"\<numspecmixedfraction\>\"", ",", 
+           "\"\<numspecneutronfraction\>\""}], "}"}]}], ")"}]}]}], "}"}], ",", 
+    RowBox[{"{", 
+     RowBox[{
+      RowBox[{
+       RowBox[{
+        RowBox[{"ListPlot", "[", 
+         RowBox[{
+          RowBox[{"#", "[", 
+           RowBox[{"[", 
+            RowBox[{";;", ",", "2"}], "]"}], "]"}], ",", 
+          RowBox[{"Joined", "->", "True"}], ",", 
+          RowBox[{"Frame", "->", "True"}], ",", 
+          RowBox[{"FrameLabel", "->", 
+           RowBox[{"{", 
+            RowBox[{
+             RowBox[{"#", "[", 
+              RowBox[{"[", 
+               RowBox[{"1", ",", "1", ",", "1"}], "]"}], "]"}], ",", 
+             "\"\<\>\""}], "}"}]}], ",", 
+          RowBox[{"ImageSize", "->", "400"}], ",", 
+          RowBox[{"BaseStyle", "->", "15"}], ",", 
+          RowBox[{"FrameStyle", "->", "Black"}], ",", 
+          RowBox[{"PlotStyle", "->", 
+           RowBox[{"Table", "[", 
+            RowBox[{
+             RowBox[{
+              RowBox[{"ColorData", "[", "\"\<Rainbow\>\"", "]"}], "[", 
+              RowBox[{"0.2", "+", 
+               RowBox[{"0.8", 
+                FractionBox["i", 
+                 RowBox[{
+                  RowBox[{"Length", "[", "#", "]"}], "-", "1"}]]}]}], "]"}], 
+             ",", 
+             RowBox[{"{", 
+              RowBox[{"i", ",", "0", ",", 
+               RowBox[{
+                RowBox[{"Length", "[", "#", "]"}], "-", "1"}]}], "}"}]}], 
+            "]"}]}], ",", 
+          RowBox[{"PlotRange", "->", 
+           RowBox[{"{", 
+            RowBox[{"Automatic", ",", 
+             RowBox[{"{", 
+              RowBox[{
+               RowBox[{"-", "1"}], ",", "1"}], "}"}]}], "}"}]}], ",", 
+          RowBox[{"PlotLegends", "->", 
+           RowBox[{"Placed", "[", 
+            RowBox[{
+             RowBox[{"#", "[", 
+              RowBox[{"[", 
+               RowBox[{";;", ",", "1", ",", "5"}], "]"}], "]"}], ",", 
+             RowBox[{"{", 
+              RowBox[{"0.25", ",", "0.75"}], "}"}]}], "]"}]}]}], "]"}], "&"}],
+        "@", 
+       RowBox[{"(", 
+        RowBox[{
+         RowBox[{
+          RowBox[{"LoadDataSingleObservable", "[", 
+           RowBox[{
+            RowBox[{"#", "<>", "\"\</ALICETPC/centralitybinned\>\""}], ",", 
+            "bestlist", ",", 
+            RowBox[{"{", 
+             RowBox[{"0", ",", "100"}], "}"}]}], "]"}], "&"}], "/@", 
+         RowBox[{"{", 
+          RowBox[{
+          "\"\<numspecprotonneutroncorrelationalt\>\"", ",", 
+           "\"\<numspecprotonneutroncorrelationaltsameside\>\"", ",", 
+           "\"\<numspecprotonneutroncorrelationaltoppositeside\>\""}], 
+          "}"}]}], ")"}]}], ",", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"ListPlot", "[", 
+         RowBox[{
+          RowBox[{"#", "[", 
+           RowBox[{"[", 
+            RowBox[{";;", ",", "2"}], "]"}], "]"}], ",", 
+          RowBox[{"Joined", "->", "True"}], ",", 
+          RowBox[{"Frame", "->", "True"}], ",", 
+          RowBox[{"FrameLabel", "->", 
+           RowBox[{"#", "[", 
+            RowBox[{"[", 
+             RowBox[{"1", ",", "1", ",", 
+              RowBox[{"{", 
+               RowBox[{"1", ",", "5"}], "}"}]}], "]"}], "]"}]}], ",", 
+          RowBox[{"ImageSize", "->", "400"}], ",", 
+          RowBox[{"BaseStyle", "->", "15"}], ",", 
+          RowBox[{"FrameStyle", "->", "Black"}], ",", 
+          RowBox[{"PlotStyle", "->", 
+           RowBox[{
+            RowBox[{"ColorData", "[", "\"\<Rainbow\>\"", "]"}], "[", "0.2", 
+            "]"}]}], ",", 
+          RowBox[{"PlotRange", "->", 
+           RowBox[{"{", 
+            RowBox[{"Automatic", ",", 
+             RowBox[{"{", 
+              RowBox[{
+               RowBox[{"-", "1"}], ",", "1"}], "}"}]}], "}"}]}]}], "]"}], 
+        "&"}], "@", 
+       RowBox[{"(", 
+        RowBox[{
+         RowBox[{
+          RowBox[{"LoadDataSingleObservable", "[", 
+           RowBox[{
+            RowBox[{"#", "<>", "\"\</ALICETPC/centralitybinned\>\""}], ",", 
+            "bestlist", ",", 
+            RowBox[{"{", 
+             RowBox[{"0", ",", "100"}], "}"}]}], "]"}], "&"}], "/@", 
+         RowBox[{
+         "{", "\"\<\
+numspecprotonneutroncorrelationaltsamesideminusoppositeside\>\"", "}"}]}], 
+        ")"}]}]}], "}"}]}], "}"}], "//", "TableForm"}]], "Input",
+ CellChangeTimes->{{3.931935160454125*^9, 3.9319352023950233`*^9}, {
+  3.9319352439506187`*^9, 3.931935325270133*^9}, {3.931935355804533*^9, 
+  3.9319353575596123`*^9}, {3.9319353887186203`*^9, 3.9319354274795933`*^9}, {
+  3.9319354575318413`*^9, 3.9319355432458773`*^9}, {3.931935594337056*^9, 
+  3.931935632444376*^9}, {3.93193572533994*^9, 3.9319357297404118`*^9}},
+ CellLabel->"In[6]:=",ExpressionUUID->"345276d0-d5e5-4117-a481-e2d7935f7e35"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"{", 
+   RowBox[{
+    RowBox[{"{", 
+     RowBox[{
+      RowBox[{
+       RowBox[{
+        RowBox[{"ListPlot", "[", 
+         RowBox[{
+          RowBox[{"#", "[", 
+           RowBox[{"[", 
+            RowBox[{";;", ",", "2"}], "]"}], "]"}], ",", 
+          RowBox[{"Joined", "->", "True"}], ",", 
+          RowBox[{"Frame", "->", "True"}], ",", 
+          RowBox[{"FrameLabel", "->", 
+           RowBox[{"{", 
+            RowBox[{
+             RowBox[{"#", "[", 
+              RowBox[{"[", 
+               RowBox[{"1", ",", "1", ",", "1"}], "]"}], "]"}], ",", 
+             "\"\<\>\""}], "}"}]}], ",", 
+          RowBox[{"ImageSize", "->", "400"}], ",", 
+          RowBox[{"BaseStyle", "->", "15"}], ",", 
+          RowBox[{"FrameStyle", "->", "Black"}], ",", 
+          RowBox[{"PlotStyle", "->", 
+           RowBox[{"Table", "[", 
+            RowBox[{
+             RowBox[{
+              RowBox[{"ColorData", "[", "\"\<Rainbow\>\"", "]"}], "[", 
+              RowBox[{"0.2", "+", 
+               RowBox[{"0.8", 
+                FractionBox["i", 
+                 RowBox[{
+                  RowBox[{"Length", "[", "#", "]"}], "-", "1"}]]}]}], "]"}], 
+             ",", 
+             RowBox[{"{", 
+              RowBox[{"i", ",", "0", ",", 
+               RowBox[{
+                RowBox[{"Length", "[", "#", "]"}], "-", "1"}]}], "}"}]}], 
+            "]"}]}], ",", 
+          RowBox[{"PlotLegends", "->", 
+           RowBox[{"Placed", "[", 
+            RowBox[{
+             RowBox[{"#", "[", 
+              RowBox[{"[", 
+               RowBox[{";;", ",", "1", ",", "5"}], "]"}], "]"}], ",", 
+             RowBox[{"{", 
+              RowBox[{"0.8", ",", "0.6"}], "}"}]}], "]"}]}]}], "]"}], "&"}], 
+       "@", 
+       RowBox[{"(", 
+        RowBox[{
+         RowBox[{
+          RowBox[{"LoadDataSingleObservable", "[", 
+           RowBox[{
+            RowBox[{"#", "<>", "\"\</ALICETPC/centralitybinned\>\""}], ",", 
+            "bestlist", ",", 
+            RowBox[{"{", 
+             RowBox[{"0", ",", "100"}], "}"}]}], "]"}], "&"}], "/@", 
+         RowBox[{"{", 
+          RowBox[{
+          "\"\<numcoll\>\"", ",", "\"\<numcollprotonproton\>\"", ",", 
+           "\"\<numcollprotonneutron\>\"", ",", 
+           "\"\<numcollneutronproton\>\"", ",", 
+           "\"\<numcollneutronneutron\>\""}], "}"}]}], ")"}]}], ",", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"ListPlot", "[", 
+         RowBox[{
+          RowBox[{"#", "[", 
+           RowBox[{"[", 
+            RowBox[{";;", ",", "2"}], "]"}], "]"}], ",", 
+          RowBox[{"Joined", "->", "True"}], ",", 
+          RowBox[{"Frame", "->", "True"}], ",", 
+          RowBox[{"FrameLabel", "->", 
+           RowBox[{"{", 
+            RowBox[{
+             RowBox[{"#", "[", 
+              RowBox[{"[", 
+               RowBox[{"1", ",", "1", ",", "1"}], "]"}], "]"}], ",", 
+             "\"\<\>\""}], "}"}]}], ",", 
+          RowBox[{"ImageSize", "->", "400"}], ",", 
+          RowBox[{"BaseStyle", "->", "15"}], ",", 
+          RowBox[{"FrameStyle", "->", "Black"}], ",", 
+          RowBox[{"PlotStyle", "->", 
+           RowBox[{"Table", "[", 
+            RowBox[{
+             RowBox[{
+              RowBox[{"ColorData", "[", "\"\<Rainbow\>\"", "]"}], "[", 
+              RowBox[{"0.2", "+", 
+               RowBox[{"0.8", 
+                FractionBox["i", 
+                 RowBox[{
+                  RowBox[{"Length", "[", "#", "]"}], "-", "1"}]]}]}], "]"}], 
+             ",", 
+             RowBox[{"{", 
+              RowBox[{"i", ",", "0", ",", 
+               RowBox[{
+                RowBox[{"Length", "[", "#", "]"}], "-", "1"}]}], "}"}]}], 
+            "]"}]}], ",", 
+          RowBox[{"PlotLegends", "->", 
+           RowBox[{"Placed", "[", 
+            RowBox[{
+             RowBox[{"#", "[", 
+              RowBox[{"[", 
+               RowBox[{";;", ",", "1", ",", "5"}], "]"}], "]"}], ",", 
+             RowBox[{"{", 
+              RowBox[{"0.8", ",", "0.6"}], "}"}]}], "]"}]}]}], "]"}], "&"}], 
+       "@", 
+       RowBox[{"(", 
+        RowBox[{
+         RowBox[{
+          RowBox[{"LoadDataSingleObservable", "[", 
+           RowBox[{
+            RowBox[{"#", "<>", "\"\</ALICETPC/centralitybinned\>\""}], ",", 
+            "bestlist", ",", 
+            RowBox[{"{", 
+             RowBox[{"0", ",", "100"}], "}"}]}], "]"}], "&"}], "/@", 
+         RowBox[{"{", 
+          RowBox[{
+          "\"\<numcollstandarddeviation\>\"", ",", 
+           "\"\<numcollprotonprotonstandarddeviation\>\"", ",", 
+           "\"\<numcollprotonneutronstandarddeviation\>\"", ",", 
+           "\"\<numcollneutronprotonstandarddeviation\>\"", ",", 
+           "\"\<numcollneutronneutronstandarddeviation\>\""}], "}"}]}], 
+        ")"}]}]}], "}"}], ",", 
+    RowBox[{"{", 
+     RowBox[{
+      RowBox[{
+       RowBox[{
+        RowBox[{"ListPlot", "[", 
+         RowBox[{
+          RowBox[{"#", "[", 
+           RowBox[{"[", 
+            RowBox[{";;", ",", "2"}], "]"}], "]"}], ",", 
+          RowBox[{"Joined", "->", "True"}], ",", 
+          RowBox[{"Frame", "->", "True"}], ",", 
+          RowBox[{"FrameLabel", "->", 
+           RowBox[{"{", 
+            RowBox[{
+             RowBox[{"#", "[", 
+              RowBox[{"[", 
+               RowBox[{"1", ",", "1", ",", "1"}], "]"}], "]"}], ",", 
+             "\"\<\>\""}], "}"}]}], ",", 
+          RowBox[{"ImageSize", "->", "400"}], ",", 
+          RowBox[{"BaseStyle", "->", "15"}], ",", 
+          RowBox[{"FrameStyle", "->", "Black"}], ",", 
+          RowBox[{"PlotStyle", "->", 
+           RowBox[{"Table", "[", 
+            RowBox[{
+             RowBox[{
+              RowBox[{"ColorData", "[", "\"\<Rainbow\>\"", "]"}], "[", 
+              RowBox[{"0.2", "+", 
+               RowBox[{"0.8", 
+                FractionBox["i", 
+                 RowBox[{
+                  RowBox[{"Length", "[", "#", "]"}], "-", "1"}]]}]}], "]"}], 
+             ",", 
+             RowBox[{"{", 
+              RowBox[{"i", ",", "0", ",", 
+               RowBox[{
+                RowBox[{"Length", "[", "#", "]"}], "-", "1"}]}], "}"}]}], 
+            "]"}]}], ",", 
+          RowBox[{"PlotLegends", "->", 
+           RowBox[{"Placed", "[", 
+            RowBox[{
+             RowBox[{"#", "[", 
+              RowBox[{"[", 
+               RowBox[{";;", ",", "1", ",", "5"}], "]"}], "]"}], ",", 
+             RowBox[{"{", 
+              RowBox[{"0.2", ",", "0.6"}], "}"}]}], "]"}]}]}], "]"}], "&"}], 
+       "@", 
+       RowBox[{"(", 
+        RowBox[{
+         RowBox[{
+          RowBox[{"LoadDataSingleObservable", "[", 
+           RowBox[{
+            RowBox[{"#", "<>", "\"\</ALICETPC/centralitybinned\>\""}], ",", 
+            "bestlist", ",", 
+            RowBox[{"{", 
+             RowBox[{"0", ",", "100"}], "}"}]}], "]"}], "&"}], "/@", 
+         RowBox[{"{", 
+          RowBox[{
+          "\"\<numcollstandarddeviationovermean\>\"", ",", 
+           "\"\<numcollprotonprotonstandarddeviationovermean\>\"", ",", 
+           "\"\<numcollprotonneutronstandarddeviationovermean\>\"", ",", 
+           "\"\<numcollneutronprotonstandarddeviationovermean\>\"", ",", 
+           "\"\<numcollneutronneutronstandarddeviationovermean\>\""}], 
+          "}"}]}], ")"}]}], ",", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"ListPlot", "[", 
+         RowBox[{
+          RowBox[{"#", "[", 
+           RowBox[{"[", 
+            RowBox[{";;", ",", "2"}], "]"}], "]"}], ",", 
+          RowBox[{"Joined", "->", "True"}], ",", 
+          RowBox[{"Frame", "->", "True"}], ",", 
+          RowBox[{"FrameLabel", "->", 
+           RowBox[{"{", 
+            RowBox[{
+             RowBox[{"#", "[", 
+              RowBox[{"[", 
+               RowBox[{"1", ",", "1", ",", "1"}], "]"}], "]"}], ",", 
+             "\"\<\>\""}], "}"}]}], ",", 
+          RowBox[{"ImageSize", "->", "400"}], ",", 
+          RowBox[{"BaseStyle", "->", "15"}], ",", 
+          RowBox[{"FrameStyle", "->", "Black"}], ",", 
+          RowBox[{"PlotStyle", "->", 
+           RowBox[{"Table", "[", 
+            RowBox[{
+             RowBox[{
+              RowBox[{"ColorData", "[", "\"\<Rainbow\>\"", "]"}], "[", 
+              RowBox[{"0.2", "+", 
+               RowBox[{"0.8", 
+                FractionBox["i", 
+                 RowBox[{
+                  RowBox[{"Length", "[", "#", "]"}], "-", "1"}]]}]}], "]"}], 
+             ",", 
+             RowBox[{"{", 
+              RowBox[{"i", ",", "0", ",", 
+               RowBox[{
+                RowBox[{"Length", "[", "#", "]"}], "-", "1"}]}], "}"}]}], 
+            "]"}]}], ",", 
+          RowBox[{"PlotLegends", "->", 
+           RowBox[{"Placed", "[", 
+            RowBox[{
+             RowBox[{"#", "[", 
+              RowBox[{"[", 
+               RowBox[{";;", ",", "1", ",", "5"}], "]"}], "]"}], ",", 
+             RowBox[{"{", 
+              RowBox[{"0.2", ",", "0.7"}], "}"}]}], "]"}]}]}], "]"}], "&"}], 
+       "@", 
+       RowBox[{"(", 
+        RowBox[{
+         RowBox[{
+          RowBox[{"LoadDataSingleObservable", "[", 
+           RowBox[{
+            RowBox[{"#", "<>", "\"\</ALICETPC/centralitybinned\>\""}], ",", 
+            "bestlist", ",", 
+            RowBox[{"{", 
+             RowBox[{"0", ",", "100"}], "}"}]}], "]"}], "&"}], "/@", 
+         RowBox[{"{", 
+          RowBox[{
+          "\"\<numcollprotonprotonfraction\>\"", ",", 
+           "\"\<numcollprotonneutronfraction\>\"", ",", 
+           "\"\<numcollneutronprotonfraction\>\"", ",", 
+           "\"\<numcollneutronneutronfraction\>\""}], "}"}]}], ")"}]}]}], 
+     "}"}]}], "}"}], "//", "TableForm"}]], "Input",
+ CellChangeTimes->{{3.931935671445897*^9, 3.931935712187024*^9}, {
+  3.9319357434771*^9, 3.931935759049244*^9}, {3.931935794843802*^9, 
+  3.931935830101657*^9}},
+ CellLabel->"In[7]:=",ExpressionUUID->"e8bc27d3-fac1-475c-bc91-373ce148738a"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"{", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{
+      RowBox[{
+       RowBox[{"ListPlot", "[", 
+        RowBox[{
+         RowBox[{"#", "[", 
+          RowBox[{"[", 
+           RowBox[{";;", ",", "2"}], "]"}], "]"}], ",", 
+         RowBox[{"Joined", "->", "True"}], ",", 
+         RowBox[{"Frame", "->", "True"}], ",", 
+         RowBox[{"FrameLabel", "->", 
+          RowBox[{"#", "[", 
+           RowBox[{"[", 
+            RowBox[{"1", ",", "1", ",", 
+             RowBox[{"{", 
+              RowBox[{"3", ",", "5"}], "}"}]}], "]"}], "]"}]}], ",", 
+         RowBox[{"ImageSize", "->", "400"}], ",", 
+         RowBox[{"BaseStyle", "->", "15"}], ",", 
+         RowBox[{"FrameStyle", "->", "Black"}], ",", 
+         RowBox[{"PlotStyle", "->", 
+          RowBox[{"Table", "[", 
+           RowBox[{
+            RowBox[{
+             RowBox[{"ColorData", "[", "\"\<Rainbow\>\"", "]"}], "[", 
+             RowBox[{"0.2", "+", 
+              RowBox[{"0.8", 
+               FractionBox["i", 
+                RowBox[{
+                 RowBox[{"Length", "[", "#", "]"}], "-", "1"}]]}]}], "]"}], 
+            ",", 
+            RowBox[{"{", 
+             RowBox[{"i", ",", "0", ",", 
+              RowBox[{
+               RowBox[{"Length", "[", "#", "]"}], "-", "1"}]}], "}"}]}], 
+           "]"}]}], ",", 
+         RowBox[{"PlotLegends", "->", 
+          RowBox[{"Placed", "[", 
+           RowBox[{
+            RowBox[{"{", 
+             RowBox[{"\"\<neutron\>\"", ",", "\"\<proton\>\""}], "}"}], ",", 
+            RowBox[{"{", 
+             RowBox[{"0.8", ",", "0.7"}], "}"}]}], "]"}]}]}], "]"}], "&"}], 
+      "@", 
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"LoadDataBinnedObservable", "[", 
+          RowBox[{
+           RowBox[{
+           "\"\</ZDC\>\"", "<>", "#", "<>", 
+            "\"\<asymmetryNtot/ALICETPC/centralitybinned\>\""}], ",", 
+           RowBox[{"{", 
+            RowBox[{"30", ",", "40"}], "}"}], ",", 
+           RowBox[{"{", 
+            RowBox[{"0", ",", "100"}], "}"}]}], "]"}], "&"}], "/@", 
+        RowBox[{"{", 
+         RowBox[{"\"\<\>\"", ",", "\"\<proton\>\""}], "}"}]}], ")"}]}], ",", 
+     RowBox[{
+      RowBox[{
+       RowBox[{"ListPlot", "[", 
+        RowBox[{
+         RowBox[{"#", "[", 
+          RowBox[{"[", 
+           RowBox[{";;", ",", "2"}], "]"}], "]"}], ",", 
+         RowBox[{"Joined", "->", "True"}], ",", 
+         RowBox[{"Frame", "->", "True"}], ",", 
+         RowBox[{"FrameLabel", "->", 
+          RowBox[{"{", 
+           RowBox[{
+           "\"\<\!\(\*SubscriptBox[\(\[Alpha]\), \(ZX\)]\)\>\"", ",", 
+            "\"\<P(\!\(\*SubscriptBox[\(\[Alpha]\), \(ZX\)]\))\>\""}], 
+           "}"}]}], ",", 
+         RowBox[{"ImageSize", "->", "400"}], ",", 
+         RowBox[{"BaseStyle", "->", "15"}], ",", 
+         RowBox[{"FrameStyle", "->", "Black"}], ",", 
+         RowBox[{"PlotStyle", "->", 
+          RowBox[{"Table", "[", 
+           RowBox[{
+            RowBox[{
+             RowBox[{"ColorData", "[", "\"\<Rainbow\>\"", "]"}], "[", 
+             RowBox[{"0.2", "+", 
+              RowBox[{"0.8", 
+               FractionBox["i", 
+                RowBox[{
+                 RowBox[{"Length", "[", "#", "]"}], "-", "1"}]]}]}], "]"}], 
+            ",", 
+            RowBox[{"{", 
+             RowBox[{"i", ",", "0", ",", 
+              RowBox[{
+               RowBox[{"Length", "[", "#", "]"}], "-", "1"}]}], "}"}]}], 
+           "]"}]}], ",", 
+         RowBox[{"PlotLegends", "->", 
+          RowBox[{"Placed", "[", 
+           RowBox[{
+            RowBox[{"#", "[", 
+             RowBox[{"[", 
+              RowBox[{";;", ",", "1", ",", "3"}], "]"}], "]"}], ",", 
+            RowBox[{"{", 
+             RowBox[{"0.8", ",", "0.7"}], "}"}]}], "]"}]}]}], "]"}], "&"}], 
+      "@", 
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"LoadDataBinnedObservable", "[", 
+          RowBox[{
+           RowBox[{"#", "<>", "\"\</ALICETPC/centralitybinned\>\""}], ",", 
+           RowBox[{"{", 
+            RowBox[{"30", ",", "40"}], "}"}], ",", 
+           RowBox[{"{", 
+            RowBox[{"0", ",", "100"}], "}"}]}], "]"}], "&"}], "/@", 
+        RowBox[{"{", 
+         RowBox[{
+         "\"\<ZDCasymmetryalphaZN\>\"", ",", 
+          "\"\<ZDCprotonasymmetryalphaZP\>\""}], "}"}]}], ")"}]}]}], "}"}], 
+   "}"}], "//", "TableForm"}]], "Input",
+ CellChangeTimes->{{3.946372761171624*^9, 3.9463728067955227`*^9}, {
+  3.9463735384567003`*^9, 3.946373549259838*^9}, {3.946373612080784*^9, 
+  3.946373653176148*^9}, {3.9463737508118763`*^9, 3.9463738087715683`*^9}, {
+  3.946379649158875*^9, 3.946379747310467*^9}},
+ CellLabel->"In[33]:=",ExpressionUUID->"4e927af6-840a-4c00-ae08-a9d1ce2e25ae"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{
+   RowBox[{"ListPointPlot3D", "[", 
+    RowBox[{
+     RowBox[{"#", "[", 
+      RowBox[{"[", "2", "]"}], "]"}], ",", 
+     RowBox[{"AxesLabel", "->", 
+      RowBox[{"#", "[", 
+       RowBox[{"[", 
+        RowBox[{"1", ",", 
+         RowBox[{"{", 
+          RowBox[{"3", ",", "4", ",", "5"}], "}"}]}], "]"}], "]"}]}], ",", 
+     RowBox[{"ImageSize", "->", "400"}], ",", 
+     RowBox[{"BaseStyle", "->", "15"}], ",", 
+     RowBox[{"AxesStyle", "->", "Black"}], ",", 
+     RowBox[{"PlotStyle", "->", 
+      RowBox[{
+       RowBox[{"ColorData", "[", "\"\<Rainbow\>\"", "]"}], "[", "0.2", 
+       "]"}]}]}], "]"}], "&"}], "@", 
+  RowBox[{"LoadDataDoubleBinnedObservable", "[", 
+   RowBox[{"\"\</ZDCasymmetryNAvsNB/ALICETPC/centralitybinned/\>\"", ",", 
+    RowBox[{"{", 
+     RowBox[{"30", ",", "40"}], "}"}], ",", 
+    RowBox[{"{", 
+     RowBox[{"0", ",", "100"}], "}"}]}], "]"}]}]], "Input",
+ CellChangeTimes->{{3.946709559966835*^9, 3.946709584431285*^9}, {
+  3.946709635019216*^9, 3.946709795456118*^9}},
+ CellLabel->
+  "In[2587]:=",ExpressionUUID->"f38f8689-692c-4552-8bdc-76c843a36d84"]
+},
+WindowSize->{1435.5, 761.25},
+WindowMargins->{{0, Automatic}, {Automatic, 0}},
+TaggingRules-><|"TryRealOnly" -> False|>,
+FrontEndVersion->"14.1 for Linux x86 (64-bit) (July 16, 2024)",
+StyleDefinitions->"Default.nb",
+ExpressionUUID->"ab09d8af-2241-4847-a127-a83163669ca1"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[558, 20, 981, 27, 69, "Input",ExpressionUUID->"c7e96f65-082c-4f06-bfd7-603ad2754e2f"],
+Cell[1542, 49, 612, 16, 29, "Input",ExpressionUUID->"234d1ed0-4142-49b8-ad98-a8c3e77ee91f"],
+Cell[2157, 67, 2229, 57, 169, "Input",ExpressionUUID->"0af6b6fd-51e3-442a-8530-90cb8039b5a8"],
+Cell[4389, 126, 9158, 239, 539, "Input",ExpressionUUID->"98696bdf-913e-4d4a-b1c8-b69f07301fce"],
+Cell[13550, 367, 8744, 232, 539, "Input",ExpressionUUID->"0a2af1c7-f979-42e5-a5db-d2d47494a655"],
+Cell[22297, 601, 9941, 263, 579, "Input",ExpressionUUID->"b0cddc47-cf82-436b-bf54-30cad0f46236"],
+Cell[32241, 866, 858, 23, 29, "Input",ExpressionUUID->"b14c494b-b9c6-428e-84fb-f7097626b7a2"],
+Cell[33102, 891, 2325, 63, 96, "Input",ExpressionUUID->"8159a764-d3e8-4446-92da-e26b9efab94e"],
+Cell[35430, 956, 2267, 62, 96, "Input",ExpressionUUID->"8df5bbb1-92ee-4325-9975-57794a22c087"],
+Cell[37700, 1020, 1742, 42, 109, "Input",ExpressionUUID->"3a797bfb-1425-4ab8-a177-cedc4fe3ea9b"],
+Cell[39445, 1064, 2403, 66, 116, "Input",ExpressionUUID->"1c79ab97-8645-4019-af22-8e5e5a64c9b1"],
+Cell[41851, 1132, 5372, 139, 252, "Input",ExpressionUUID->"946c0e66-7bd1-40a8-99ae-35d1c3d373d9"],
+Cell[47226, 1273, 1730, 43, 109, "Input",ExpressionUUID->"d0b13f1a-2be6-4855-8ea3-ac8c3f783cdb"],
+Cell[48959, 1318, 2448, 68, 116, "Input",ExpressionUUID->"91fb0635-41dc-484c-8808-79d05712eda8"],
+Cell[51410, 1388, 2882, 71, 150, "Input",ExpressionUUID->"b0de2b33-d6c0-46c8-ab67-0d21bd0dc57d"],
+Cell[54295, 1461, 2363, 65, 96, "Input",ExpressionUUID->"9dda0bb2-0ca0-48d8-9fb8-72b263524669"],
+Cell[56661, 1528, 1351, 38, 49, "Input",ExpressionUUID->"7074a585-0f8d-4192-8af8-3b22652083da"],
+Cell[58015, 1568, 1885, 46, 109, "Input",ExpressionUUID->"a12aacfb-1099-4db7-a2c7-6bb3fb6b62fb"],
+Cell[59903, 1616, 2672, 71, 109, "Input",ExpressionUUID->"4502a5e6-875b-4726-99a3-d68e6a5b04a9"],
+Cell[62578, 1689, 2942, 78, 150, "Input",ExpressionUUID->"b9488b10-10fe-410f-92e7-868faa84f618"],
+Cell[65523, 1769, 2037, 48, 69, "Input",ExpressionUUID->"94e9328d-aa39-4b49-8d9b-8a0a9b39a5a2"],
+Cell[67563, 1819, 17330, 452, 760, "Input",ExpressionUUID->"accb972a-8904-4e20-a815-57bbdda6d155"],
+Cell[84896, 2273, 17958, 468, 780, "Input",ExpressionUUID->"345276d0-d5e5-4117-a481-e2d7935f7e35"],
+Cell[102857, 2743, 9763, 252, 495, "Input",ExpressionUUID->"e8bc27d3-fac1-475c-bc91-373ce148738a"],
+Cell[112623, 2997, 4708, 123, 191, "Input",ExpressionUUID->"4e927af6-840a-4c00-ae08-a9d1ce2e25ae"],
+Cell[117334, 3122, 1121, 29, 49, "Input",ExpressionUUID->"f38f8689-692c-4552-8bdc-76c843a36d84"]
+}
+]
+*)
+

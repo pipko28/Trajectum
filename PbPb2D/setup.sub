@@ -1,0 +1,12 @@
+executable              = /data/alice/kpipal/Trajectum/SUBMISSION/PbPb2D/setup.sh
+log                     = /data/alice/kpipal/Trajectum/SUBMISSION/PbPb2D/setup.log
+output                  = /data/alice/kpipal/Trajectum/SUBMISSION/PbPb2D/setup.txt
+error                   = /data/alice/kpipal/Trajectum/SUBMISSION/PbPb2D/setup_errors.txt
+
++UseOS                  = "el9"
++JobCategory            = "medium"
+
+request_cpus            = 1
+request_memory          = 32G
+
+queue 1
