@@ -1,0 +1,370 @@
+000 (4033822.000.000) 2026-02-20 18:26:54 Job submitted from host: <145.107.7.246:9618?addrs=145.107.7.246-9618+[2a07-8500-120-e070--3f6]-9618&alias=taai-007.nikhef.nl&noUDP&sock=schedd_2307_fd14>
+    DAG Node: ANALYZE
+...
+001 (4033822.000.000) 2026-02-20 18:26:54 Job executing on host: <145.107.4.113:9618?addrs=145.107.4.113-9618+[2a07-8500-120-e070--71]-9618&alias=wn-sate-067.nikhef.nl&noUDP&sock=startd_2123_c7a7>
+	SlotName: slot1_2@wn-sate-067.nikhef.nl
+	CondorScratchDir = "/scratch/condor_execute/dir_1515751"
+	Cpus = 1
+	Disk = 3642
+	GPUs = 0
+	Memory = 65536
+...
+006 (4033822.000.000) 2026-02-20 18:26:55 Image size of job updated: 996
+	0  -  MemoryUsage of job (MB)
+	0  -  ResidentSetSize of job (KB)
+...
+005 (4033822.000.000) 2026-02-20 18:26:55 Job terminated.
+	(1) Normal termination (return value 1)
+		Usr 0 00:00:00, Sys 0 00:00:00  -  Run Remote Usage
+		Usr 0 00:00:00, Sys 0 00:00:00  -  Run Local Usage
+		Usr 0 00:00:00, Sys 0 00:00:00  -  Total Remote Usage
+		Usr 0 00:00:00, Sys 0 00:00:00  -  Total Local Usage
+	0  -  Run Bytes Sent By Job
+	0  -  Run Bytes Received By Job
+	0  -  Total Bytes Sent By Job
+	0  -  Total Bytes Received By Job
+	Partitionable Resources :    Usage  Request Allocated 
+	   Cpus                 :        0        1         1 
+	   Disk (KB)            :        2        2      3642 
+	   GPUs                 :                           0 
+	   Memory (MB)          :        0    65536     65536 
+	   TimeExecute (s)      :        1                    
+	   TimeSlotBusy (s)     :        1                    
+...
+000 (4033910.000.000) 2026-02-21 22:08:57 Job submitted from host: <145.107.7.246:9618?addrs=145.107.7.246-9618+[2a07-8500-120-e070--3f6]-9618&alias=taai-007.nikhef.nl&noUDP&sock=schedd_2307_fd14>
+    DAG Node: ANALYZE
+...
+001 (4033910.000.000) 2026-02-21 22:09:39 Job executing on host: <145.107.4.120:9618?addrs=145.107.4.120-9618+[2a07-8500-120-e070--78]-9618&alias=wn-sate-074.nikhef.nl&noUDP&sock=startd_2105_6ef2>
+	SlotName: slot1_2@wn-sate-074.nikhef.nl
+	CondorScratchDir = "/scratch/condor_execute/dir_3493678"
+	Cpus = 1
+	Disk = 3633
+	GPUs = 0
+	Memory = 65536
+...
+006 (4033910.000.000) 2026-02-21 22:09:47 Image size of job updated: 14052
+	14  -  MemoryUsage of job (MB)
+	14052  -  ResidentSetSize of job (KB)
+...
+006 (4033910.000.000) 2026-02-21 22:29:49 Image size of job updated: 611984
+	598  -  MemoryUsage of job (MB)
+	611984  -  ResidentSetSize of job (KB)
+...
+006 (4033910.000.000) 2026-02-21 22:34:50 Image size of job updated: 611992
+	598  -  MemoryUsage of job (MB)
+	611992  -  ResidentSetSize of job (KB)
+...
+006 (4033910.000.000) 2026-02-21 22:39:51 Image size of job updated: 628416
+	614  -  MemoryUsage of job (MB)
+	628416  -  ResidentSetSize of job (KB)
+...
+006 (4033910.000.000) 2026-02-21 22:44:51 Image size of job updated: 631384
+	617  -  MemoryUsage of job (MB)
+	631384  -  ResidentSetSize of job (KB)
+...
+006 (4033910.000.000) 2026-02-21 22:49:52 Image size of job updated: 631388
+	617  -  MemoryUsage of job (MB)
+	631388  -  ResidentSetSize of job (KB)
+...
+006 (4033910.000.000) 2026-02-21 23:09:54 Image size of job updated: 631392
+	617  -  MemoryUsage of job (MB)
+	631392  -  ResidentSetSize of job (KB)
+...
+006 (4033910.000.000) 2026-02-21 23:34:56 Image size of job updated: 631396
+	617  -  MemoryUsage of job (MB)
+	631396  -  ResidentSetSize of job (KB)
+...
+005 (4033910.000.000) 2026-02-22 03:12:04 Job terminated.
+	(1) Normal termination (return value 0)
+		Usr 0 04:32:58, Sys 0 00:09:24  -  Run Remote Usage
+		Usr 0 00:00:00, Sys 0 00:00:00  -  Run Local Usage
+		Usr 0 04:32:58, Sys 0 00:09:24  -  Total Remote Usage
+		Usr 0 00:00:00, Sys 0 00:00:00  -  Total Local Usage
+	0  -  Run Bytes Sent By Job
+	0  -  Run Bytes Received By Job
+	0  -  Total Bytes Sent By Job
+	0  -  Total Bytes Received By Job
+	Partitionable Resources :    Usage  Request Allocated 
+	   Cpus                 :     1.00        1         1 
+	   Disk (KB)            :     2           2      3633 
+	   GPUs                 :                           0 
+	   Memory (MB)          :   617       65536     65536 
+	   TimeExecute (s)      : 18145                       
+	   TimeSlotBusy (s)     : 18146                       
+...
+000 (4141369.000.000) 2026-03-17 00:10:12 Job submitted from host: <145.107.7.246:9618?addrs=145.107.7.246-9618+[2a07-8500-120-e070--3f6]-9618&alias=taai-007.nikhef.nl&noUDP&sock=schedd_2636_a7bc>
+    DAG Node: ANALYZE
+...
+001 (4141369.000.000) 2026-03-17 00:10:40 Job executing on host: <145.107.4.110:9618?addrs=145.107.4.110-9618+[2a07-8500-120-e070--6e]-9618&alias=wn-sate-064.nikhef.nl&noUDP&sock=startd_3966802_ce58>
+	SlotName: slot1_3@wn-sate-064.nikhef.nl
+	CondorScratchDir = "/scratch/condor_execute/dir_4044624"
+	Cpus = 1
+	Disk = 3637
+	GPUs = 0
+	Memory = 65536
+...
+006 (4141369.000.000) 2026-03-17 00:10:48 Image size of job updated: 14416
+	15  -  MemoryUsage of job (MB)
+	14416  -  ResidentSetSize of job (KB)
+...
+006 (4141369.000.000) 2026-03-17 00:20:49 Image size of job updated: 14420
+	15  -  MemoryUsage of job (MB)
+	14420  -  ResidentSetSize of job (KB)
+...
+006 (4141369.000.000) 2026-03-17 00:25:50 Image size of job updated: 611340
+	598  -  MemoryUsage of job (MB)
+	611340  -  ResidentSetSize of job (KB)
+...
+006 (4141369.000.000) 2026-03-17 00:30:50 Image size of job updated: 611348
+	598  -  MemoryUsage of job (MB)
+	611348  -  ResidentSetSize of job (KB)
+...
+006 (4141369.000.000) 2026-03-17 00:35:51 Image size of job updated: 611636
+	598  -  MemoryUsage of job (MB)
+	611636  -  ResidentSetSize of job (KB)
+...
+006 (4141369.000.000) 2026-03-17 00:40:52 Image size of job updated: 611640
+	598  -  MemoryUsage of job (MB)
+	611640  -  ResidentSetSize of job (KB)
+...
+006 (4141369.000.000) 2026-03-17 00:50:52 Image size of job updated: 611644
+	598  -  MemoryUsage of job (MB)
+	611644  -  ResidentSetSize of job (KB)
+...
+006 (4141369.000.000) 2026-03-17 01:00:53 Image size of job updated: 611648
+	598  -  MemoryUsage of job (MB)
+	611648  -  ResidentSetSize of job (KB)
+...
+006 (4141369.000.000) 2026-03-17 01:40:59 Image size of job updated: 611652
+	598  -  MemoryUsage of job (MB)
+	611652  -  ResidentSetSize of job (KB)
+...
+006 (4141369.000.000) 2026-03-17 02:11:01 Image size of job updated: 631588
+	617  -  MemoryUsage of job (MB)
+	631588  -  ResidentSetSize of job (KB)
+...
+006 (4141369.000.000) 2026-03-17 03:06:07 Image size of job updated: 633576
+	619  -  MemoryUsage of job (MB)
+	633576  -  ResidentSetSize of job (KB)
+...
+006 (4141369.000.000) 2026-03-17 04:16:14 Image size of job updated: 633580
+	619  -  MemoryUsage of job (MB)
+	633580  -  ResidentSetSize of job (KB)
+...
+005 (4141369.000.000) 2026-03-17 04:57:23 Job terminated.
+	(1) Normal termination (return value 0)
+		Usr 0 04:20:52, Sys 0 00:09:41  -  Run Remote Usage
+		Usr 0 00:00:00, Sys 0 00:00:00  -  Run Local Usage
+		Usr 0 04:20:52, Sys 0 00:09:41  -  Total Remote Usage
+		Usr 0 00:00:00, Sys 0 00:00:00  -  Total Local Usage
+	0  -  Run Bytes Sent By Job
+	0  -  Run Bytes Received By Job
+	0  -  Total Bytes Sent By Job
+	0  -  Total Bytes Received By Job
+	Partitionable Resources :    Usage  Request Allocated 
+	   Cpus                 :     1.00        1         1 
+	   Disk (KB)            :     2           2      3637 
+	   GPUs                 :                           0 
+	   Memory (MB)          :   619       65536     65536 
+	   TimeExecute (s)      : 17203                       
+	   TimeSlotBusy (s)     : 17204                       
+...
+000 (4143154.000.000) 2026-03-17 21:09:35 Job submitted from host: <145.107.7.246:9618?addrs=145.107.7.246-9618+[2a07-8500-120-e070--3f6]-9618&alias=taai-007.nikhef.nl&noUDP&sock=schedd_2636_a7bc>
+    DAG Node: ANALYZE
+...
+001 (4143154.000.000) 2026-03-17 21:10:25 Job executing on host: <145.107.5.52:9618?addrs=145.107.5.52-9618+[2a07-8500-120-e070--534]-9618&alias=wn-lot-052.nikhef.nl&noUDP&sock=startd_2580912_8a17>
+	SlotName: slot1_6@wn-lot-052.nikhef.nl
+	CondorScratchDir = "/scratch/condor_execute/dir_728756"
+	Cpus = 1
+	Disk = 4333
+	GPUs = 0
+	Memory = 65536
+...
+006 (4143154.000.000) 2026-03-17 21:10:33 Image size of job updated: 14540
+	15  -  MemoryUsage of job (MB)
+	14540  -  ResidentSetSize of job (KB)
+...
+006 (4143154.000.000) 2026-03-17 21:30:35 Image size of job updated: 611308
+	597  -  MemoryUsage of job (MB)
+	611308  -  ResidentSetSize of job (KB)
+...
+006 (4143154.000.000) 2026-03-17 21:35:35 Image size of job updated: 611316
+	597  -  MemoryUsage of job (MB)
+	611316  -  ResidentSetSize of job (KB)
+...
+006 (4143154.000.000) 2026-03-17 21:40:36 Image size of job updated: 611600
+	598  -  MemoryUsage of job (MB)
+	611600  -  ResidentSetSize of job (KB)
+...
+006 (4143154.000.000) 2026-03-17 21:45:36 Image size of job updated: 611608
+	598  -  MemoryUsage of job (MB)
+	611608  -  ResidentSetSize of job (KB)
+...
+006 (4143154.000.000) 2026-03-17 21:50:36 Image size of job updated: 611612
+	598  -  MemoryUsage of job (MB)
+	611612  -  ResidentSetSize of job (KB)
+...
+006 (4143154.000.000) 2026-03-17 22:00:38 Image size of job updated: 611616
+	598  -  MemoryUsage of job (MB)
+	611616  -  ResidentSetSize of job (KB)
+...
+006 (4143154.000.000) 2026-03-17 22:10:38 Image size of job updated: 631400
+	617  -  MemoryUsage of job (MB)
+	631400  -  ResidentSetSize of job (KB)
+...
+006 (4143154.000.000) 2026-03-17 23:05:44 Image size of job updated: 635540
+	621  -  MemoryUsage of job (MB)
+	635540  -  ResidentSetSize of job (KB)
+...
+006 (4143154.000.000) 2026-03-17 23:25:46 Image size of job updated: 635544
+	621  -  MemoryUsage of job (MB)
+	635544  -  ResidentSetSize of job (KB)
+...
+005 (4143154.000.000) 2026-03-18 01:46:41 Job terminated.
+	(1) Normal termination (return value 0)
+		Usr 0 04:01:45, Sys 0 00:11:56  -  Run Remote Usage
+		Usr 0 00:00:00, Sys 0 00:00:00  -  Run Local Usage
+		Usr 0 04:01:45, Sys 0 00:11:56  -  Total Remote Usage
+		Usr 0 00:00:00, Sys 0 00:00:00  -  Total Local Usage
+	0  -  Run Bytes Sent By Job
+	0  -  Run Bytes Received By Job
+	0  -  Total Bytes Sent By Job
+	0  -  Total Bytes Received By Job
+	Partitionable Resources :    Usage  Request Allocated 
+	   Cpus                 :     0.99        1         1 
+	   Disk (KB)            :     2           2      4333 
+	   GPUs                 :                           0 
+	   Memory (MB)          :   621       65536     65536 
+	   TimeExecute (s)      : 16576                       
+	   TimeSlotBusy (s)     : 16576                       
+...
+000 (4192886.000.000) 2026-04-09 18:04:23 Job submitted from host: <145.107.7.246:9618?addrs=145.107.7.246-9618+[2a07-8500-120-e070--3f6]-9618&alias=taai-007.nikhef.nl&noUDP&sock=schedd_2636_a7bc>
+    DAG Node: ANALYZE
+...
+001 (4192886.000.000) 2026-04-09 18:05:14 Job executing on host: <145.107.4.101:9618?addrs=145.107.4.101-9618+[2a07-8500-120-e070--65]-9618&alias=wn-sate-055.nikhef.nl&noUDP&sock=startd_2240_083b>
+	SlotName: slot1_19@wn-sate-055.nikhef.nl
+	CondorScratchDir = "/scratch/condor_execute/dir_2512241"
+	Cpus = 1
+	Disk = 3627
+	GPUs = 0
+	Memory = 65536
+...
+006 (4192886.000.000) 2026-04-09 18:05:23 Image size of job updated: 11428
+	12  -  MemoryUsage of job (MB)
+	11428  -  ResidentSetSize of job (KB)
+...
+006 (4192886.000.000) 2026-04-09 18:20:25 Image size of job updated: 608596
+	595  -  MemoryUsage of job (MB)
+	608596  -  ResidentSetSize of job (KB)
+...
+006 (4192886.000.000) 2026-04-09 18:30:27 Image size of job updated: 608604
+	595  -  MemoryUsage of job (MB)
+	608604  -  ResidentSetSize of job (KB)
+...
+006 (4192886.000.000) 2026-04-09 18:35:27 Image size of job updated: 608896
+	595  -  MemoryUsage of job (MB)
+	608896  -  ResidentSetSize of job (KB)
+...
+006 (4192886.000.000) 2026-04-09 18:40:28 Image size of job updated: 608904
+	595  -  MemoryUsage of job (MB)
+	608904  -  ResidentSetSize of job (KB)
+...
+006 (4192886.000.000) 2026-04-09 18:55:30 Image size of job updated: 608908
+	595  -  MemoryUsage of job (MB)
+	608908  -  ResidentSetSize of job (KB)
+...
+006 (4192886.000.000) 2026-04-09 19:05:31 Image size of job updated: 608912
+	595  -  MemoryUsage of job (MB)
+	608912  -  ResidentSetSize of job (KB)
+...
+006 (4192886.000.000) 2026-04-09 21:00:45 Image size of job updated: 615548
+	602  -  MemoryUsage of job (MB)
+	615548  -  ResidentSetSize of job (KB)
+...
+006 (4192886.000.000) 2026-04-09 21:05:45 Image size of job updated: 621856
+	608  -  MemoryUsage of job (MB)
+	621856  -  ResidentSetSize of job (KB)
+...
+006 (4192886.000.000) 2026-04-09 23:00:58 Image size of job updated: 625576
+	611  -  MemoryUsage of job (MB)
+	625576  -  ResidentSetSize of job (KB)
+...
+005 (4192886.000.000) 2026-04-09 23:07:31 Job terminated.
+	(1) Normal termination (return value 0)
+		Usr 0 04:28:39, Sys 0 00:12:20  -  Run Remote Usage
+		Usr 0 00:00:00, Sys 0 00:00:00  -  Run Local Usage
+		Usr 0 04:28:39, Sys 0 00:12:20  -  Total Remote Usage
+		Usr 0 00:00:00, Sys 0 00:00:00  -  Total Local Usage
+	0  -  Run Bytes Sent By Job
+	0  -  Run Bytes Received By Job
+	0  -  Total Bytes Sent By Job
+	0  -  Total Bytes Received By Job
+	Partitionable Resources :    Usage  Request Allocated 
+	   Cpus                 :     0.99        1         1 
+	   Disk (KB)            :     2           2      3627 
+	   GPUs                 :                           0 
+	   Memory (MB)          :   611       65536     65536 
+	   TimeExecute (s)      : 18137                       
+	   TimeSlotBusy (s)     : 18137                       
+...
+000 (4198084.000.000) 2026-04-11 01:01:55 Job submitted from host: <145.107.7.246:9618?addrs=145.107.7.246-9618+[2a07-8500-120-e070--3f6]-9618&alias=taai-007.nikhef.nl&noUDP&sock=schedd_2636_a7bc>
+    DAG Node: ANALYZE
+...
+001 (4198084.000.000) 2026-04-11 01:02:38 Job executing on host: <145.107.5.57:9618?addrs=145.107.5.57-9618+[2a07-8500-120-e070--539]-9618&alias=wn-lot-057.nikhef.nl&noUDP&sock=startd_1983_c064>
+	SlotName: slot1_16@wn-lot-057.nikhef.nl
+	CondorScratchDir = "/scratch/condor_execute/dir_4157954"
+	Cpus = 1
+	Disk = 4343
+	GPUs = 0
+	Memory = 65536
+...
+006 (4198084.000.000) 2026-04-11 01:02:47 Image size of job updated: 14116
+	14  -  MemoryUsage of job (MB)
+	14116  -  ResidentSetSize of job (KB)
+...
+006 (4198084.000.000) 2026-04-11 01:22:49 Image size of job updated: 610864
+	597  -  MemoryUsage of job (MB)
+	610864  -  ResidentSetSize of job (KB)
+...
+006 (4198084.000.000) 2026-04-11 01:32:50 Image size of job updated: 610872
+	597  -  MemoryUsage of job (MB)
+	610872  -  ResidentSetSize of job (KB)
+...
+006 (4198084.000.000) 2026-04-11 01:37:50 Image size of job updated: 611160
+	597  -  MemoryUsage of job (MB)
+	611160  -  ResidentSetSize of job (KB)
+...
+006 (4198084.000.000) 2026-04-11 01:42:52 Image size of job updated: 611168
+	597  -  MemoryUsage of job (MB)
+	611168  -  ResidentSetSize of job (KB)
+...
+006 (4198084.000.000) 2026-04-11 01:52:51 Image size of job updated: 611172
+	597  -  MemoryUsage of job (MB)
+	611172  -  ResidentSetSize of job (KB)
+...
+006 (4198084.000.000) 2026-04-11 02:07:53 Image size of job updated: 611176
+	597  -  MemoryUsage of job (MB)
+	611176  -  ResidentSetSize of job (KB)
+...
+006 (4198084.000.000) 2026-04-11 03:12:59 Image size of job updated: 611180
+	597  -  MemoryUsage of job (MB)
+	611180  -  ResidentSetSize of job (KB)
+...
+005 (4198084.000.000) 2026-04-11 05:51:10 Job terminated.
+	(1) Normal termination (return value 0)
+		Usr 0 04:09:29, Sys 0 00:12:33  -  Run Remote Usage
+		Usr 0 00:00:00, Sys 0 00:00:00  -  Run Local Usage
+		Usr 0 04:09:29, Sys 0 00:12:33  -  Total Remote Usage
+		Usr 0 00:00:00, Sys 0 00:00:00  -  Total Local Usage
+	0  -  Run Bytes Sent By Job
+	0  -  Run Bytes Received By Job
+	0  -  Total Bytes Sent By Job
+	0  -  Total Bytes Received By Job
+	Partitionable Resources :    Usage  Request Allocated 
+	   Cpus                 :     0.99        1         1 
+	   Disk (KB)            :     2           2      4343 
+	   GPUs                 :                           0 
+	   Memory (MB)          :   597       65536     65536 
+	   TimeExecute (s)      : 17312                       
+	   TimeSlotBusy (s)     : 17312                       
+...
