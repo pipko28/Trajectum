@@ -1,2 +1,0 @@
-dist_PbPb2D_DATA = readme.md setup.sh clean.sh runall.sh runanalyzeandcollect.sh collision.par smashtemplate.yaml runsmashtemplate.sh runsmashall.sh analysistemplate.sh analyzeall.sh collectall.sh 2Dobservables.nb
-PbPb2Ddir = $(docdir)/examples/PbPb2D
