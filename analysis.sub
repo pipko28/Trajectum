@@ -1,8 +1,8 @@
-executable              = /data/alice/kpipal/Trajectum/SUBMISSION/PbPb2D/3_analyse.sh
+executable              = /data/alice/kpipal/trajectum_new/PIPELINE/3_analyse.sh
 arguments               = "$(JOBID)"
-log                     = /data/alice/kpipal/Trajectum/SUBMISSION/PbPb2D/analysis/test.log
-output                  = /data/alice/kpipal/Trajectum/SUBMISSION/PbPb2D/analysis/outfile_analyse.txt
-error                   = /data/alice/kpipal/Trajectum/SUBMISSION/PbPb2D/analysis/errors_analyse.txt
+log                     = /data/alice/kpipal/trajectum_new/PIPELINE/analysis/test.log
+output                  = /data/alice/kpipal/trajectum_new/PIPELINE/analysis/outfile_analyse.txt
+error                   = /data/alice/kpipal/trajectum_new/PIPELINE/analysis/errors_analyse.txt
 
 +UseOS                  = "el9"
 +JobCategory            = "medium"

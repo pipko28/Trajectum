@@ -1,6 +1,6 @@
 #!/bin/bash
 set -e
-BASE=/data/alice/kpipal/Trajectum/SUBMISSION/PbPb2D
+BASE=/data/alice/kpipal/trajectum_new/PIPELINE
 MERGED=$BASE/merged
 
 # Merge afterburned files
@@ -24,11 +24,11 @@ source /cvmfs/sft.cern.ch/lcg/views/setupViews.sh LCG_104 x86_64-el9-gcc12-opt
 source /cvmfs/sft.cern.ch/lcg/releases/MCGenerators/rivet/3.1.8-79cbb/x86_64-el9-gcc12-opt/rivetenv.sh
 
 export PKG_CONFIG=/usr/bin/pkg-config
-export LD_LIBRARY_PATH=/project/alice/trajectum_packages_new/LHAPDF6.5.4/build/lib/:\
-/project/alice/trajectum_packages_new/pythia8309/lib/:\
-/project/alice/trajectum_packages_new/gemini_2024.8.8/build/lib/:\
-/project/alice/trajectum_packages_new/fastjet-3.4.2/build/lib/:$LD_LIBRARY_PATH
+export LD_LIBRARY_PATH=/project/alice/trajectum_codes/LHAPDF-6.5.5/build/lib/:\
+/project/alice/trajectum_codes/pythia8315/lib/:\
+/project/alice/trajectum_codes/gemini_2026.3.13/install/lib/:\
+/project/alice/trajectum_codes/fastjet-3.5.1/build/lib/:$LD_LIBRARY_PATH
 
-export GINPUT=/project/alice/trajectum_packages_new/gemini_2024.8.8/build/share/gemini/
+export GINPUT=/project/alice/trajectum_codes/gemini_2026.3.13/install/share/gemini/
 
-/data/alice/kpipal/Trajectum/SUBMISSION/PbPb2D/merged/analysis.sh
+/data/alice/kpipal/trajectum_new/PIPELINE/merged/analysis.sh

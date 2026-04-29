@@ -1,8 +1,8 @@
-executable              = /data/alice/kpipal/Trajectum/SUBMISSION/PbPb2D/4_collect.sh
+executable              = /data/alice/kpipal/trajectum_new/PIPELINE/4_collect.sh
 
-log                     = /data/alice/kpipal/Trajectum/SUBMISSION/PbPb2D/collect/test.log
-output                  = /data/alice/kpipal/Trajectum/SUBMISSION/PbPb2D/collect/outfile_collect.txt
-error                   = /data/alice/kpipal/Trajectum/SUBMISSION/PbPb2D/collect/errors_collect.txt
+log                     = /data/alice/kpipal/trajectum_new/PIPELINE/collect/test.log
+output                  = /data/alice/kpipal/trajectum_new/PIPELINE/collect/outfile_collect.txt
+error                   = /data/alice/kpipal/trajectum_new/PIPELINE/collect/errors_collect.txt
 
 +UseOS                  = "el9"
 +JobCategory            = "short"

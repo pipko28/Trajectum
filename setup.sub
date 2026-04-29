@@ -1,7 +1,7 @@
-executable              = /data/alice/kpipal/Trajectum/SUBMISSION/PbPb2D/setup.sh
-log                     = /data/alice/kpipal/Trajectum/SUBMISSION/PbPb2D/setup.log
-output                  = /data/alice/kpipal/Trajectum/SUBMISSION/PbPb2D/setup.txt
-error                   = /data/alice/kpipal/Trajectum/SUBMISSION/PbPb2D/setup_errors.txt
+executable              = /data/alice/kpipal/trajectum_new/PIPELINE/setup.sh
+log                     = /data/alice/kpipal/trajectum_new/PIPELINE/setup.log
+output                  = /data/alice/kpipal/trajectum_new/PIPELINE/setup.txt
+error                   = /data/alice/kpipal/trajectum_new/PIPELINE/setup_errors.txt
 
 +UseOS                  = "el9"
 +JobCategory            = "medium"

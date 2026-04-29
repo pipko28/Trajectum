@@ -4,7 +4,7 @@ set -e
 
 JOBID=$1
 
-BASE=/data/alice/kpipal/Trajectum/SUBMISSION/PbPb2D
+BASE=/data/alice/kpipal/trajectum_new/PIPELINE
 
 cd $BASE/$JOBID
 

@@ -1,8 +1,8 @@
-executable              = /data/alice/kpipal/Trajectum/SUBMISSION/PbPb2D/2_smash.sh
+executable              = /data/alice/kpipal/trajectum_new/PIPELINE/2_smash.sh
 arguments               = "$(Process)"
-log                     = /data/alice/kpipal/Trajectum/SUBMISSION/PbPb2D/$(Process)/smash_test.log
-output                  = /data/alice/kpipal/Trajectum/SUBMISSION/PbPb2D/$(Process)/smash_outfile.txt
-error                   = /data/alice/kpipal/Trajectum/SUBMISSION/PbPb2D/$(Process)/smash_errors.txt
+log                     = /data/alice/kpipal/trajectum_new/PIPELINE/$(Process)/smash_test.log
+output                  = /data/alice/kpipal/trajectum_new/PIPELINE/$(Process)/smash_outfile.txt
+error                   = /data/alice/kpipal/trajectum_new/PIPELINE/$(Process)/smash_errors.txt
 
 +UseOS                  = "el9"
 +JobCategory            = "medium"

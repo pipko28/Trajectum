@@ -1,9 +1,9 @@
 inputoutput{
-	input=/data/alice/kpipal/Trajectum/SUBMISSION/PbPb2D/merged/PbPb.afterburned
-	bypassinput=/data/alice/kpipal/Trajectum/SUBMISSION/PbPb2D/merged/PbPb.bypass
-	photoninput=/data/alice/kpipal/Trajectum/SUBMISSION/PbPb2D/merged/PbPb.photons
-	geometryinput=/data/alice/kpipal/Trajectum/SUBMISSION/PbPb2D/merged/PbPb.geometry
-	auxiliaryinput=/data/alice/kpipal/Trajectum/SUBMISSION/PbPb2D/merged/PbPb.extra
+	input=/data/alice/kpipal/trajectum_new/PIPELINE/merged/PbPb.afterburned
+	bypassinput=/data/alice/kpipal/trajectum_new/PIPELINE/merged/PbPb.bypass
+	photoninput=/data/alice/kpipal/trajectum_new/PIPELINE/merged/PbPb.photons
+	geometryinput=/data/alice/kpipal/trajectum_new/PIPELINE/merged/PbPb.geometry
+	auxiliaryinput=/data/alice/kpipal/trajectum_new/PIPELINE/merged/PbPb.extra
 	output=PbPb
 	format=smash
 	ntrkoffname1=ALICETPC
