@@ -78,5 +78,5 @@ LatticeEOStempdepDuke{
 
 cooperfryehadronizer{
 	freezeouttemp=153.07
-	rapidityrange=2.5
+	rapidityrange=3.0
 }
