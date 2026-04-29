@@ -1699,3 +1699,35 @@ lambdaspinaveragez{
 	upperptbound=5000
 	ymax=0.8
 }
+
+persistenthomology{
+	charged=1
+	particleclass=0
+	lowptcut=200
+	highptcut=10000
+	etamax=0.8
+}
+
+persistenthomologypion{
+	charged=1
+	particleclass=1
+	lowptcut=200
+	highptcut=10000
+	etamax=0.8
+}
+
+persistenthomologykaon{
+	charged=1
+	particleclass=2
+	lowptcut=200
+	highptcut=10000
+	etamax=0.8
+}
+
+persistenthomologyproton{
+	charged=1
+	particleclass=4
+	lowptcut=200
+	highptcut=10000
+	etamax=0.8
+}

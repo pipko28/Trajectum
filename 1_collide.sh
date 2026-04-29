@@ -28,7 +28,7 @@ echo "Running job ${JOBID}"
 cd ${JOBID}
 
 #run collide
-/data/alice/kpipal/Trajectum/src/collide \
+/data/alice/kpipal/trajectum_new/Trajectum/src/collide \
   /data/alice/kpipal/trajectum_new/PIPELINE/parameters/collisionPbPb5360upperimit.par
 
 
